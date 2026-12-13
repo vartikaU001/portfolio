@@ -3,11 +3,15 @@
 
 export const PROFILE = {
   name: 'Vartika Upadhyay',
+  shortGreeting: "Hi, I'm Vartika.",
   initials: 'VU',
   roleTitle: 'Aspiring Software Developer',
+  positioning: 'Aspiring Software Developer | Java & Full-Stack Development',
   degreeFocus: 'Computer Science Engineering (Cyber Security)',
   headline:
-    'Building meaningful web applications through clean code, backend logic, and creative problem-solving.',
+    'Building meaningful applications through clean code and thoughtful engineering.',
+  supportingLine:
+    'I work with Java, Spring Boot, React.js, REST APIs, and MySQL to build practical full-stack applications and solve real-world problems.',
   location: 'Mumbai, Maharashtra',
   email: 'vartikau8@gmail.com',
   resumeUrl: '/Vartika_Upadhyay_Resume.pdf',
@@ -24,6 +28,7 @@ export const PROFILE = {
 
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
+  { label: 'Workspace', href: '#workspace' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },

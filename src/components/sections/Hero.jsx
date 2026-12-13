@@ -17,7 +17,7 @@ export default function Hero() {
   const portraitMotionProps = shouldReduceMotion
     ? {}
     : {
-        initial: { opacity: 0, scale: 0.95, y: 16 },
+        initial: { opacity: 0, scale: 0.96, y: 14 },
         animate: { opacity: 1, scale: 1, y: 0 },
         transition: { duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] },
       };
@@ -25,32 +25,28 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative border-b border-line/70 py-20 sm:py-24 lg:py-28"
+      className="relative border-b border-line/70 py-18 sm:py-22 lg:py-26"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        {/* Left Column: Introduction, Actions & Links */}
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        {/* Left Column: Recruiter-Focused Positioning & Actions */}
         <motion.div {...textMotionProps} className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-surface/80 px-3.5 py-1.5 text-xs backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-surface/85 px-3.5 py-1.5 text-xs">
             <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-            <span className="font-mono uppercase tracking-wider text-accent">
+            <span className="font-mono uppercase tracking-widest text-accent">
               {PROFILE.roleTitle}
             </span>
           </div>
 
-          <p className="mt-6 font-mono text-sm tracking-wide text-muted">
-            Hi, I&apos;m
+          <p className="mt-6 font-mono text-sm tracking-wide text-accent/90">
+            {PROFILE.shortGreeting}
           </p>
 
-          <h1 className="mt-1.5 text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            {PROFILE.name}
+          <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl lg:text-[52px]">
+            {PROFILE.headline}
           </h1>
 
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/90 sm:text-xl">
-            {PROFILE.headline}
-          </p>
-
-          <p className="mt-3 font-mono text-xs tracking-wider text-muted">
-            Java · Spring Boot · React.js · MySQL · REST APIs
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            {PROFILE.supportingLine}
           </p>
 
           {/* Primary CTAs */}
@@ -66,7 +62,7 @@ export default function Hero() {
             <a
               href={PROFILE.resumeUrl}
               download={PROFILE.resumeFilename}
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface/85 px-5 py-3 text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface/90 px-5 py-3 text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Download Resume</span>
@@ -74,7 +70,7 @@ export default function Hero() {
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-canvas/60 px-5 py-3 text-sm font-medium text-muted transition-all hover:-translate-y-0.5 hover:border-ink/40 hover:text-ink"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-canvas/70 px-5 py-3 text-sm font-medium text-muted transition-all hover:-translate-y-0.5 hover:border-ink/40 hover:text-ink"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>Contact Me</span>
@@ -110,74 +106,55 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column: Transparent Cutout Portrait with Orbital Ring Composition */}
+        {/* Right Column: Transparent Cutout Portrait with Thin Amber Orbital Ring */}
         <motion.div
           {...portraitMotionProps}
           className="flex justify-center lg:col-span-5 lg:justify-end"
         >
-          <div className="group relative flex h-76 w-76 items-center justify-center sm:h-84 sm:w-84 lg:h-[400px] lg:w-[400px]">
-            {/* Soft warm-amber rim glow separating dark blazer from deep black starfield */}
+          <div className="group relative flex h-72 w-72 items-center justify-center sm:h-84 sm:w-84 lg:h-[380px] lg:w-[380px]">
+            {/* Very subtle warm backlight separating dark blazer from deep-space backdrop */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-4 rounded-full"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(214, 163, 106, 0.18) 0%, rgba(214, 163, 106, 0.05) 45%, transparent 72%)',
+                  'radial-gradient(circle, rgba(214, 163, 106, 0.14) 0%, rgba(214, 163, 106, 0.03) 48%, transparent 72%)',
               }}
             />
 
-            {/* Tilted elliptical orbit line behind portrait for depth */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 400 400"
-              fill="none"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-            >
-              <ellipse
-                cx="200"
-                cy="205"
-                rx="190"
-                ry="74"
-                transform="rotate(-18 200 205)"
-                stroke="#D6A36A"
-                strokeOpacity="0.22"
-                strokeWidth="1"
-              />
-            </svg>
-
-            {/* Outer counter-rotating dashed orbital ring */}
+            {/* Outer delicate dashed ring */}
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-3 rounded-full border border-dashed border-line ${
+              className={`pointer-events-none absolute inset-2 rounded-full border border-dashed border-line ${
                 shouldReduceMotion ? '' : 'orbit-spin-reverse'
               }`}
             />
 
-            {/* Inner amber orbital ring with subtle satellite dot */}
+            {/* Thin warm amber orbital outline */}
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-7 rounded-full border border-accent/50 ${
+              className={`pointer-events-none absolute inset-6 rounded-full border border-accent/55 ${
                 shouldReduceMotion ? '' : 'orbit-spin'
               }`}
             >
-              <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_10px_rgba(214,163,106,0.85)]" />
+              <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_8px_rgba(214,163,106,0.75)]" />
             </div>
 
-            {/* Transparent PNG cutout portrait with soft bottom edge fade */}
-            <div className="relative z-10 flex h-64 w-64 items-end justify-center overflow-hidden rounded-full sm:h-72 sm:w-72 lg:h-[340px] lg:w-[340px]">
+            {/* Natural transparent PNG cutout (bottom edge blended smoothly) */}
+            <div className="relative z-10 flex h-64 w-64 items-end justify-center overflow-hidden rounded-full sm:h-72 sm:w-72 lg:h-[328px] lg:w-[328px]">
               <img
                 src={profileCutout}
                 alt="Vartika Upadhyay portrait"
                 loading="eager"
-                className="h-full w-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.03] [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)]"
+                className="h-full w-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.02] [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)]"
               />
             </div>
 
-            {/* Restrained credential badge */}
+            {/* Minimal credential label */}
             <div className="absolute bottom-1 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-line bg-surface/95 px-4 py-1.5 shadow-lg">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-ink">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                B.E. CSE · 2026
+                {PROFILE.name}
               </span>
             </div>
           </div>

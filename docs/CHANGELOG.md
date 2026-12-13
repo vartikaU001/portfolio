@@ -99,3 +99,10 @@
 - Refined `src/components/common/SpaceBackdrop.jsx` to `95–220` subtle stars across slower 3-layer scroll parallax (`0.14x`, `0.34x`, `0.62x`) over `#0a0c0f`.
 - Refined `src/index.css` design tokens (`--color-canvas`, `--color-surface`, `--color-card`, `--color-line`) and `body` line-height; updated `src/App.jsx` outer `bg-canvas`.
 - Synced `docs/` files for Stage 1.
+
+## [Recruiter Redesign — Stage 2] — 2026-12-13
+### Added
+- Created `src/components/sections/JavaWorkspace.jsx` (`Inside My Developer Workspace` IDE editor with `VartikaUpadhyay.java`, line numbers, syntax highlighting, illustrative Console Output / Structure toggle, and `"Why Java First"` summary).
+### Changed
+- Updated `src/data/profile.js` and `src/components/sections/Hero.jsx` with refined Aspiring Software Developer positioning and `Workspace` nav anchor.
+- Wired `<JavaWorkspace />` into `src/App.jsx` and synced `docs/`.

@@ -181,3 +181,12 @@ Open `src/components/sections/Contact.jsx` and trace what happens line-by-line w
 ### What We Changed
 - Dialed back starfield density (`95–220` stars) and animation speeds in `SpaceBackdrop.jsx` so scrolling feels calm and effortless.
 - Standardized `--color-canvas: #0a0c0f`, `--color-surface: #16191e`, `--color-card: #1f2329`, `--color-line: #2a2f36`, and `body { line-height: 1.6 }` in `src/index.css` and `src/App.jsx`.
+
+---
+
+## Recruiter Redesign — Stage 2: Hero & `VartikaUpadhyay.java` Workspace
+
+### What We Built
+- Refined `Hero.jsx` and `src/data/profile.js` with recruiter-ready `"Aspiring Software Developer"` messaging (`"Hi, I'm Vartika."`) and clean `vartika-hero-cutout.png` framing.
+- Created `JavaWorkspace.jsx` featuring a realistic `VartikaUpadhyay.java` IDE editor (file tab, Java badge, line numbers, blinking cursor, syntax highlighting), an illustrative Console Output / Structure toggle panel, and a concise `"Why Java First"` explanation.
+- Wired `<JavaWorkspace />` into `App.jsx` directly below `<Hero />`.

@@ -140,3 +140,6 @@
 
 **Q29: How did you tune the starfield so it feels atmospheric without hurting recruiter readability?**  
 **Answer:** I reduced the canvas star count to `95–220` (scaled by screen area), kept distant stars small (`0.45px–0.85px`) at low opacity (`0.16–0.42`), slowed parallax speeds (`0.14x`, `0.34x`, `0.62x`), and kept `App.jsx`'s `#0a0c0f` canvas unified with `--color-canvas` in `index.css`.
+
+**Q30: Why did you represent the `VartikaUpadhyay.java` syntax highlighting in `JavaWorkspace.jsx` as a structured `JAVA_LINES` token array instead of using `dangerouslySetInnerHTML`?**  
+**Answer:** Using `dangerouslySetInnerHTML` injects raw HTML strings into the DOM, which increases maintenance fragility and XSS risk if dynamic text is ever introduced. Storing structured `{ text, cls }` tokens inside `JAVA_LINES` lets React render every line cleanly through standard JSX escaping while preserving exact color tokens and line numbers.

@@ -325,3 +325,16 @@
 ### `src/components/common/SpaceBackdrop.jsx`
 - **Reduced Visual Noise:** Lowered star density from `460–1,350` down to `95–220` quiet stars (`Math.round((width * height) / 7200)`) so text and cards stay dominant.
 - **Refined Slow Scroll Parallax:** Three layers (`0.14x` distant, `0.34x` mid with `-0.025x` horizontal shift, `0.62x` foreground with `+0.035x` horizontal shift) plus very slow idle drift (`0.5–2.0px/s`) and soft twinkling on selected stars.
+
+---
+
+## Recruiter Redesign — Stage 2: Hero & Signature Java Workspace
+
+### `src/data/profile.js` & `src/components/sections/Hero.jsx`
+- Updated `PROFILE` with `shortGreeting` (`"Hi, I'm Vartika."`), `positioning`, `headline` (`"Building meaningful applications through clean code and thoughtful engineering."`), `supportingLine`, and added `{ label: 'Workspace', href: '#workspace' }` to `NAV_LINKS`.
+- Refined `Hero.jsx` typography and layout so recruiters see your `ASPIRING SOFTWARE DEVELOPER` positioning, core technologies, primary CTAs, verified links, and transparent portrait (`vartika-hero-cutout.png`) immediately above the fold.
+
+### `src/components/sections/JavaWorkspace.jsx`
+- **Purpose:** Signature `"Inside My Developer Workspace"` section presenting your Java identity in a realistic IDE + Console Output layout.
+- **How Syntax Highlighting Works:** Instead of embedding fragile HTML strings with `dangerouslySetInnerHTML`, `JAVA_LINES` stores structured `{ text, cls, cursor }` token arrays per line. React maps each line with an explicit line-number gutter (`index + 1`) and renders each token safely in JSX—making XSS impossible and keeping code readable.
+- **Illustrative Terminal Output (`panelView` state):** Allows toggling between the illustrative `Output` console (`java VartikaUpadhyay // illustrative`) and `Structure` (explaining typed fields, OOP alignment with Spring Boot, and `buildSoftware()`), explicitly labeled as illustrative rather than claiming live JVM execution.

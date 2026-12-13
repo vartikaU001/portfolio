@@ -14,7 +14,7 @@ flowchart TD
     Canvas --> L1["Midground Stars (28%, 0.44x scrollY + -0.045x X drift)"]
     Canvas --> L2["Foreground Glowing Stars (10%, 0.88x scrollY + +0.06x X drift)"]
 
-    Content --> Sections["Navbar + Hero -> About -> Skills -> Experience -> Projects -> Education -> Achievements -> Contact + Footer"]
+    Content --> Sections["Navbar + Hero -> JavaWorkspace -> About -> Skills -> Experience -> Projects -> Education -> Achievements -> Contact + Footer"]
 ```
 
 ## 2. How Continuous Full-Page Parallax Works

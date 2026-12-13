@@ -59,7 +59,8 @@ vartika-portfolio/
 │   │       ├── Contact.jsx              # 07 — "Let's build something together" + optional mailto form
 │   │       ├── Education.jsx            # 05 — B.E. (9.61 CGPA), H.S.C., S.S.C.
 │   │       ├── Experience.jsx           # 03 — Timeline for 2Factor & Aloyt
-│   │       ├── Hero.jsx                 # Intro, portrait, View Projects / Resume / Contact CTAs
+│   │       ├── Hero.jsx                 # Intro, cutout portrait, View Projects / Resume / Contact CTAs
+│   │       ├── JavaWorkspace.jsx        # 00 — Signature VartikaUpadhyay.java IDE & Console Output
 │   │       ├── ProjectCard.jsx          # Reusable card with Features / Architecture Flow tabs
 │   │       ├── Projects.jsx             # 04 — SupportFlow & Linkify (with live demo link)
 │   │       ├── Skills.jsx               # 02 — Java-first Core Stack & Technology Marquee
