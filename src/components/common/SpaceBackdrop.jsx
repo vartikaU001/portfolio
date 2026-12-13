@@ -1,202 +1,125 @@
-import { useEffect, useRef } from 'react';
-import { useReducedMotion, useScroll } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 
-// Deterministic Mulberry32 PRNG so star positions stay consistent across renders
-function createSeededRandom(seed) {
-  let state = seed;
-  return () => {
-    state += 0x6d2b79f5;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+// Deterministic star coordinates across the viewport (avoids random hydration shifts)
+const STARS = [
+  { x: '6%', y: '10%', size: 2, accent: false, dur: '5.5s', delay: '0s' },
+  { x: '14%', y: '24%', size: 1.5, accent: false, dur: '7.2s', delay: '1.1s' },
+  { x: '22%', y: '14%', size: 2, accent: true, dur: '6.4s', delay: '2.3s' },
+  { x: '31%', y: '35%', size: 1.5, accent: false, dur: '8.1s', delay: '0.6s' },
+  { x: '39%', y: '8%', size: 2, accent: false, dur: '5.8s', delay: '1.8s' },
+  { x: '48%', y: '22%', size: 1.5, accent: false, dur: '7.6s', delay: '2.9s' },
+  { x: '57%', y: '12%', size: 2, accent: true, dur: '6.8s', delay: '0.4s' },
+  { x: '66%', y: '28%', size: 1.5, accent: false, dur: '5.2s', delay: '1.5s' },
+  { x: '75%', y: '9%', size: 2, accent: false, dur: '7.9s', delay: '2.1s' },
+  { x: '84%', y: '19%', size: 2, accent: true, dur: '6.1s', delay: '0.9s' },
+  { x: '92%', y: '31%', size: 1.5, accent: false, dur: '8.4s', delay: '1.7s' },
+  { x: '9%', y: '48%', size: 1.5, accent: false, dur: '6.7s', delay: '2.5s' },
+  { x: '19%', y: '62%', size: 2, accent: true, dur: '7.1s', delay: '0.3s' },
+  { x: '29%', y: '54%', size: 1.5, accent: false, dur: '5.9s', delay: '1.9s' },
+  { x: '42%', y: '68%', size: 2, accent: false, dur: '8.3s', delay: '0.8s' },
+  { x: '55%', y: '49%', size: 1.5, accent: false, dur: '6.3s', delay: '2.7s' },
+  { x: '68%', y: '60%', size: 2, accent: true, dur: '7.4s', delay: '1.2s' },
+  { x: '81%', y: '52%', size: 1.5, accent: false, dur: '5.6s', delay: '0.5s' },
+  { x: '90%', y: '66%', size: 2, accent: false, dur: '7.8s', delay: '2.2s' },
+  { x: '11%', y: '82%', size: 2, accent: false, dur: '6.5s', delay: '1.4s' },
+  { x: '26%', y: '89%', size: 1.5, accent: true, dur: '7.3s', delay: '2.6s' },
+  { x: '45%', y: '84%', size: 1.5, accent: false, dur: '6.0s', delay: '0.7s' },
+  { x: '63%', y: '79%', size: 2, accent: false, dur: '8.0s', delay: '1.6s' },
+  { x: '77%', y: '88%', size: 1.5, accent: true, dur: '5.7s', delay: '2.4s' },
+  { x: '93%', y: '81%', size: 2, accent: false, dur: '6.9s', delay: '0.2s' },
+];
 
-// Wrap coordinates seamlessly into [0, span) so parallax covers the entire scroll height
-function wrapCoord(value, span) {
-  return ((value % span) + span) % span;
-}
+const PARTICLES = [
+  { x: '18%', y: '28%', size: 3, dur: '26s', delay: '0s' },
+  { x: '72%', y: '18%', size: 3, dur: '32s', delay: '4s' },
+  { x: '85%', y: '58%', size: 2.5, dur: '29s', delay: '2s' },
+  { x: '34%', y: '74%', size: 3, dur: '34s', delay: '6s' },
+  { x: '58%', y: '38%', size: 2.5, dur: '27s', delay: '3s' },
+];
 
-function createSubtleStarLayers(width, height) {
-  const rand = createSeededRandom(20261213);
-  // Intentionally quiet density (95–220 stars) so content remains primary
-  const totalStars = Math.min(220, Math.max(95, Math.round((width * height) / 7200)));
-
-  const layerConfigs = [
-    // Layer 0 (65%): Tiny distant stars — slowest vertical parallax
-    {
-      share: 0.65,
-      minRadius: 0.45,
-      maxRadius: 0.85,
-      minAlpha: 0.16,
-      maxAlpha: 0.42,
-      scrollYFactor: 0.14,
-      scrollXFactor: 0,
-      driftX: -0.9,
-      driftY: -0.5,
-      twinkleChance: 0.14,
-      glowChance: 0,
-    },
-    // Layer 1 (25%): Mid-distance stars — moderate vertical parallax + slight horizontal shift
-    {
-      share: 0.25,
-      minRadius: 0.85,
-      maxRadius: 1.25,
-      minAlpha: 0.34,
-      maxAlpha: 0.65,
-      scrollYFactor: 0.34,
-      scrollXFactor: -0.025,
-      driftX: -1.6,
-      driftY: -0.9,
-      twinkleChance: 0.24,
-      glowChance: 0,
-    },
-    // Layer 2 (10%): Sparse brighter foreground stars — gentle faster parallax
-    {
-      share: 0.1,
-      minRadius: 1.2,
-      maxRadius: 1.75,
-      minAlpha: 0.55,
-      maxAlpha: 0.84,
-      scrollYFactor: 0.62,
-      scrollXFactor: 0.035,
-      driftX: 2.0,
-      driftY: -1.3,
-      twinkleChance: 0.35,
-      glowChance: 0.28,
-    },
-  ];
-
-  const stars = [];
-
-  for (const cfg of layerConfigs) {
-    const count = Math.round(totalStars * cfg.share);
-    for (let i = 0; i < count; i++) {
-      const tintRoll = rand();
-      const color =
-        tintRoll < 0.78 ? '240, 238, 233' : tintRoll < 0.94 ? '210, 215, 224' : '214, 163, 106';
-
-      stars.push({
-        baseX: rand() * width,
-        baseY: rand() * height,
-        radius: cfg.minRadius + rand() * (cfg.maxRadius - cfg.minRadius),
-        alpha: cfg.minAlpha + rand() * (cfg.maxAlpha - cfg.minAlpha),
-        color,
-        scrollYFactor: cfg.scrollYFactor,
-        scrollXFactor: cfg.scrollXFactor,
-        driftX: cfg.driftX,
-        driftY: cfg.driftY,
-        twinkles: rand() < cfg.twinkleChance,
-        twinkleSpeed: 0.55 + rand() * 0.9,
-        twinklePhase: rand() * Math.PI * 2,
-        hasGlow: rand() < cfg.glowChance,
-      });
-    }
-  }
-
-  return stars;
-}
-
-// Quiet, refined deep-space starfield with slow scroll-reactive 3-layer parallax
+// Subtle, restrained starfield & ambient orbital backdrop
 export default function SpaceBackdrop() {
-  const canvasRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: false });
-    if (!ctx) return;
-
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let stars = createSubtleStarLayers(width, height);
-    let animationFrameId = 0;
-    const startTime = performance.now();
-
-    function resizeCanvas() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = createSubtleStarLayers(width, height);
-    }
-
-    function drawFrame(now) {
-      const elapsedSeconds = shouldReduceMotion ? 0 : (now - startTime) / 1000;
-      const currentScrollY = shouldReduceMotion ? 0 : scrollY.get();
-
-      // Quiet deep-space charcoal/black canvas
-      ctx.fillStyle = '#0a0c0f';
-      ctx.fillRect(0, 0, width, height);
-
-      for (let i = 0; i < stars.length; i++) {
-        const star = stars[i];
-
-        const x = wrapCoord(
-          star.baseX + currentScrollY * star.scrollXFactor + elapsedSeconds * star.driftX,
-          width
-        );
-        const y = wrapCoord(
-          star.baseY - currentScrollY * star.scrollYFactor + elapsedSeconds * star.driftY,
-          height
-        );
-
-        let alpha = star.alpha;
-        if (star.twinkles && !shouldReduceMotion) {
-          const pulse = 0.72 + 0.28 * Math.sin(elapsedSeconds * star.twinkleSpeed + star.twinklePhase);
-          alpha *= pulse;
-        }
-
-        // Gentle atmospheric halo on sparse foreground stars
-        if (star.hasGlow) {
-          ctx.fillStyle = `rgba(${star.color}, ${(alpha * 0.14).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(x, y, star.radius * 2.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = `rgba(${star.color}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(x, y, star.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    resizeCanvas();
-
-    if (shouldReduceMotion) {
-      drawFrame(performance.now());
-      window.addEventListener('resize', resizeCanvas);
-      return () => window.removeEventListener('resize', resizeCanvas);
-    }
-
-    function loop(now) {
-      drawFrame(now);
-      animationFrameId = window.requestAnimationFrame(loop);
-    }
-
-    animationFrameId = window.requestAnimationFrame(loop);
-    window.addEventListener('resize', resizeCanvas);
-
-    return () => {
-      window.cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', resizeCanvas);
-    };
-  }, [scrollY, shouldReduceMotion]);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0"
-    />
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    >
+      {/* Ultra-soft ambient nebula lighting */}
+      <div
+        className="absolute -top-40 right-[-10%] h-[540px] w-[540px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(214, 163, 106, 0.075) 0%, rgba(214, 163, 106, 0.02) 45%, transparent 72%)',
+        }}
+      />
+      <div
+        className="absolute top-[42%] -left-48 h-[520px] w-[520px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(146, 150, 154, 0.055) 0%, rgba(146, 150, 154, 0.015) 45%, transparent 72%)',
+        }}
+      />
+
+      {/* Faint background orbital line */}
+      <svg
+        className="absolute -right-56 -top-56 h-[760px] w-[760px] opacity-30"
+        viewBox="0 0 400 400"
+        fill="none"
+      >
+        <circle
+          cx="200"
+          cy="200"
+          r="175"
+          stroke="#32373B"
+          strokeWidth="0.75"
+          strokeDasharray="4 6"
+        />
+        <circle
+          cx="200"
+          cy="200"
+          r="128"
+          stroke="#D6A36A"
+          strokeOpacity="0.25"
+          strokeWidth="0.75"
+        />
+      </svg>
+
+      {/* Tiny twinkling stars */}
+      {STARS.map((star, index) => (
+        <span
+          key={index}
+          className={`absolute rounded-full ${shouldReduceMotion ? '' : 'star-twinkle'}`}
+          style={{
+            left: star.x,
+            top: star.y,
+            width: `${star.size}px`,
+            height: `${star.size}px`,
+            backgroundColor: star.accent ? '#D6A36A' : '#F0EEE9',
+            opacity: star.accent ? 0.5 : 0.35,
+            '--twinkle-duration': star.dur,
+            '--twinkle-delay': star.delay,
+          }}
+        />
+      ))}
+
+      {/* Slow-moving ambient particles */}
+      {!shouldReduceMotion &&
+        PARTICLES.map((p, index) => (
+          <span
+            key={index}
+            className="particle-drift absolute rounded-full bg-accent/35"
+            style={{
+              left: p.x,
+              top: p.y,
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              '--drift-duration': p.dur,
+              '--drift-delay': p.delay,
+            }}
+          />
+        ))}
+    </div>
   );
 }

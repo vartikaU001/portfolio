@@ -42,9 +42,8 @@ vartika-portfolio/
 │   └── Vartika_Upadhyay_Resume.pdf      # Unmodified resume PDF for Download Resume button
 ├── src/                                 # Application source code compiled by Vite
 │   ├── assets/
-│   │   ├── vartika-hero-cutout.png      # New transparent cutout portrait (Stage 1)
-│   │   ├── vartika-profile.jpg          # Original studio portrait (preserved backup)
-│   │   └── vartika-profile-cutout.png   # Previous cutout backup
+│   │   ├── vartika-profile.jpg          # Original studio portrait (preserved)
+│   │   └── vartika-profile-cutout.png   # Transparent cutout PNG prepared from original photo
 │   ├── components/
 │   │   ├── common/
 │   │   │   ├── Reveal.jsx               # Reduced-motion-aware Framer Motion reveal wrapper
@@ -56,15 +55,13 @@ vartika-portfolio/
 │   │   └── sections/
 │   │       ├── About.jsx                # 01 — Narrative bio & engineering focus cards
 │   │       ├── Achievements.jsx         # 06 — Rotaract, Magazine, Multicon PPC Best Poster
-│   │       ├── Contact.jsx              # 07 — "Let's build something together" + optional mailto form
+│   │       ├── Contact.jsx              # 07 — Copy Email + validated mailto composer form
 │   │       ├── Education.jsx            # 05 — B.E. (9.61 CGPA), H.S.C., S.S.C.
 │   │       ├── Experience.jsx           # 03 — Timeline for 2Factor & Aloyt
-│   │       ├── Hero.jsx                 # Intro, cutout portrait, View Projects / Resume / Contact CTAs
-│   │       ├── JavaWorkspace.jsx        # 00 — Signature VartikaUpadhyay.java IDE & Console Output
+│   │       ├── Hero.jsx                 # Intro, portrait, View Projects / Resume / Contact CTAs
 │   │       ├── ProjectCard.jsx          # Reusable card with Features / Architecture Flow tabs
 │   │       ├── Projects.jsx             # 04 — SupportFlow & Linkify (with live demo link)
-│   │       ├── Skills.jsx               # 02 — Minimal floating technology marquee showcase
-│   │       └── TechMarquee.jsx          # Seamless 2-row opposite-direction tech ticker
+│   │       └── Skills.jsx               # 02 — Categorized skill cards (no fake % bars)
 │   ├── data/
 │   │   ├── education.js                 # Education & co-curricular achievements data
 │   │   ├── experience.js                # Work experience entries

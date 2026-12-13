@@ -1,26 +1,44 @@
 # Portfolio Architecture
 
-> **Status:** Dense Scroll-Reactive Starfield Canvas Complete
+> **Status:** Space / Developer Universe Refinement Complete
 
 ## 1. Layered Application Structure
-`App.jsx` layers a single high-performance HTML5 `<canvas>` starfield (`SpaceBackdrop.jsx`, `z-0`, `pointer-events-none`) behind all scrollable portfolio sections (`relative z-10`).
+The portfolio layers a fixed, non-interactive `SpaceBackdrop` (`z-0`) behind a scrollable semantic document (`z-10`), keeping starfield animations lightweight and separate from interactive content.
 
 ```mermaid
 flowchart TD
-    App["src/App.jsx (relative overflow-x-clip bg-[#050608])"] --> Canvas["SpaceBackdrop.jsx (<canvas> + useScroll().scrollY)"]
+    Index["index.html (#root)"] --> Main["src/main.jsx"]
+    Main --> CSS["src/index.css (@theme + @keyframes twinkle/drift/orbitSpin)"]
+    Main --> App["src/App.jsx"]
+
+    App --> Backdrop["SpaceBackdrop.jsx (z-0, fixed, pointer-events-none)"]
     App --> Content["Content Wrapper (relative z-10)"]
 
-    Canvas --> L0["Distant Stars (62%, 0.16x scrollY)"]
-    Canvas --> L1["Midground Stars (28%, 0.44x scrollY + -0.045x X drift)"]
-    Canvas --> L2["Foreground Glowing Stars (10%, 0.88x scrollY + +0.06x X drift)"]
+    Content --> Navbar["Navbar.jsx (isMenuOpen state)"]
+    Content --> MainEl["<main>"]
+    Content --> Footer["Footer.jsx"]
 
-    Content --> Sections["Navbar + Hero -> JavaWorkspace -> About -> Skills -> Experience -> Projects -> Education -> Achievements -> Contact + Footer"]
+    MainEl --> Hero["Hero.jsx (+ vartika-profile-cutout.png + orbital rings)"]
+    MainEl --> About["01 About.jsx (concise bio + highlight strips)"]
+    MainEl --> Skills["02 Skills.jsx (category cards + TechIcon chips)"]
+    MainEl --> Experience["03 Experience.jsx (timeline, active 2Factor highlight)"]
+    MainEl --> Projects["04 Projects.jsx -> ProjectCard.jsx (activeStep pipeline)"]
+    MainEl --> Education["05 Education.jsx (vertical academic timeline)"]
+    MainEl --> Achievements["06 Achievements.jsx (hairline editorial list)"]
+    MainEl --> Contact["07 Contact.jsx (Copy Email + validated mailto:)"]
 ```
 
-## 2. How Continuous Full-Page Parallax Works
-1. `SpaceBackdrop` computes star positions once per viewport size using a deterministic Mulberry32 PRNG (`createSeededRandom`).
-2. Inside `requestAnimationFrame`, `scrollY.get()` reads the current document scroll offset from Framer Motion without triggering React re-renders.
-3. Each star shifts by `scrollY * star.scrollYFactor` (plus subtle ambient drift) and wraps seamlessly across `[0, width]` and `[0, height]` via `wrapCoord()`, guaranteeing seamless coverage across the entire portfolio height.
+## 2. Interactive & Visual Mechanics
 
-## Recruiter Redesign — Stage 1 Background Architecture
-- Lowered star count (`95–220` total) and slowed parallax speeds (`0.14x`, `0.34x`, `0.62x`) on `#0a0c0f` canvas so scrolling creates calm depth without competing with typography or diagrams.
+### Space Backdrop & Reduced Motion (`SpaceBackdrop.jsx` + `src/index.css`)
+- Pure CSS GPU-friendly animations (`opacity`, `transform`) drive twinkling stars and slow drifting particles without running JavaScript animation loops on every frame.
+- Both `@media (prefers-reduced-motion: reduce)` in CSS and `useReducedMotion()` in React disable animations cleanly for accessibility.
+
+### Transparent Cutout & Orbital Portrait (`Hero.jsx`)
+- `vartika-profile-cutout.png` is bundled via Vite ES import and displayed with a soft bottom CSS `mask-image` gradient so the blazer blends into `#151719` inside concentric rotating orbital tracks.
+
+### Interactive Architecture Pipeline (`ProjectCard.jsx`)
+- Clicking any of the 4 architecture nodes (`01`..`04`) updates `activeStep` state inside that `ProjectCard` instance and displays the step-specific explanation beneath the visual pipeline.
+
+## 3. Privacy & Asset Rules
+- Personal phone number exists **only** inside `public/Vartika_Upadhyay_Resume.pdf` and is excluded from all source code, data files, HTML metadata, and documentation.

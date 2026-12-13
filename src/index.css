@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 /*
-  Design Tokens ("Creative Developer Universe")
+  Design Tokens ("The Developer's Universe")
   Tailwind v4 @theme registers these variables as utility classes:
   bg-canvas, bg-surface, bg-card, text-accent, text-ink, text-muted, border-line
 */
 @theme {
-  --color-canvas: #0a0c0f;
-  --color-surface: #16191e;
-  --color-card: #1f2329;
+  --color-canvas: #151719;
+  --color-surface: #222629;
+  --color-card: #292d30;
   --color-accent: #d6a36a;
   --color-ink: #f0eee9;
   --color-muted: #92969a;
-  --color-line: #2a2f36;
+  --color-line: #32373b;
 
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -29,8 +29,6 @@
 
   body {
     margin: 0;
-    background-color: var(--color-canvas);
-    line-height: 1.6;
     overflow-x: hidden;
   }
 
@@ -48,7 +46,37 @@
   }
 }
 
-/* Restrained orbital rotation keyframes used by Hero portrait */
+/* Subtle architectural coordinate grid */
+.workspace-grid {
+  background-image:
+    linear-gradient(to right, rgba(240, 238, 233, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 238, 233, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Restrained space keyframes */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -16px, 0);
+  }
+}
+
 @keyframes orbitSpin {
   from {
     transform: rotate(0deg);
@@ -56,6 +84,16 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+.star-twinkle {
+  animation: twinkle var(--twinkle-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.particle-drift {
+  animation: drift var(--drift-duration, 28s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
 }
 
 .orbit-spin {
@@ -66,44 +104,12 @@
   animation: orbitSpin 54s linear infinite reverse;
 }
 
-/* Seamless two-direction technology marquee */
-@keyframes marqueeLeft {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes marqueeRight {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.marquee-track-left {
-  animation: marqueeLeft 32s linear infinite;
-}
-
-.marquee-track-right {
-  animation: marqueeRight 34s linear infinite;
-}
-
-.marquee-row:hover .marquee-track-left,
-.marquee-row:hover .marquee-track-right {
-  animation-play-state: paused;
-}
-
 /* Respect accessibility motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  .star-twinkle,
+  .particle-drift,
   .orbit-spin,
-  .orbit-spin-reverse,
-  .marquee-track-left,
-  .marquee-track-right {
+  .orbit-spin-reverse {
     animation: none !important;
   }
 }
