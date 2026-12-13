@@ -21,3 +21,6 @@ flowchart TD
 1. `SpaceBackdrop` computes star positions once per viewport size using a deterministic Mulberry32 PRNG (`createSeededRandom`).
 2. Inside `requestAnimationFrame`, `scrollY.get()` reads the current document scroll offset from Framer Motion without triggering React re-renders.
 3. Each star shifts by `scrollY * star.scrollYFactor` (plus subtle ambient drift) and wraps seamlessly across `[0, width]` and `[0, height]` via `wrapCoord()`, guaranteeing seamless coverage across the entire portfolio height.
+
+## Recruiter Redesign — Stage 1 Background Architecture
+- Lowered star count (`95–220` total) and slowed parallax speeds (`0.14x`, `0.34x`, `0.62x`) on `#0a0c0f` canvas so scrolling creates calm depth without competing with typography or diagrams.

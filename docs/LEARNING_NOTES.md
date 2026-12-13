@@ -173,3 +173,11 @@ Open `src/components/sections/Contact.jsx` and trace what happens line-by-line w
 ### What We Built
 - Redesigned `Contact.jsx` around `"Let's build something together"` with prominent direct email action, Copy Email feedback, compact GitHub/LinkedIn links, and an optional collapsible `mailto:` form (`showForm` + `<AnimatePresence>`).
 - Polished `Footer.jsx` with `motion-safe:animate-pulse` status indicator, `"Aspiring Software Developer"`, navigation shortcuts, verified links, and copyright line.
+
+---
+
+## Recruiter Redesign — Stage 1: Subtle Starfield & Foundation
+
+### What We Changed
+- Dialed back starfield density (`95–220` stars) and animation speeds in `SpaceBackdrop.jsx` so scrolling feels calm and effortless.
+- Standardized `--color-canvas: #0a0c0f`, `--color-surface: #16191e`, `--color-card: #1f2329`, `--color-line: #2a2f36`, and `body { line-height: 1.6 }` in `src/index.css` and `src/App.jsx`.

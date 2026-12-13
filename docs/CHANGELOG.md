@@ -93,3 +93,9 @@
 - Redesigned `src/components/sections/Contact.jsx` around `"Let's build something together"` with prominent email CTA, Copy Email button, compact GitHub/LinkedIn buttons, and collapsible optional `mailto:` form (`showForm` + `<AnimatePresence>`).
 - Polished `src/components/layout/Footer.jsx` with `motion-safe:animate-pulse` indicator, `Aspiring Software Developer` subtitle, quick nav shortcuts, and `© 2026 Vartika Upadhyay` line.
 - Synced all `docs/` files and verified clean `npm run build`.
+
+## [Recruiter Redesign — Stage 1] — 2026-12-13
+### Changed
+- Refined `src/components/common/SpaceBackdrop.jsx` to `95–220` subtle stars across slower 3-layer scroll parallax (`0.14x`, `0.34x`, `0.62x`) over `#0a0c0f`.
+- Refined `src/index.css` design tokens (`--color-canvas`, `--color-surface`, `--color-card`, `--color-line`) and `body` line-height; updated `src/App.jsx` outer `bg-canvas`.
+- Synced `docs/` files for Stage 1.

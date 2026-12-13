@@ -313,3 +313,15 @@
 
 ### `src/components/layout/Footer.jsx`
 - **Purpose:** Compact footer featuring a subtle `motion-safe:animate-pulse` accent indicator, your name and `"Aspiring Software Developer"` title, quick navigation links, verified icon buttons, a back-to-top anchor, and `© 2026 Vartika Upadhyay. All rights reserved.`
+
+---
+
+## Recruiter Redesign — Stage 1: Quiet Scroll-Reactive Starfield & Visual Foundation
+
+### `src/index.css` & `src/App.jsx`
+- Updated `--color-canvas` to `#0a0c0f` (refined deep-space charcoal-black), `--color-surface` to `#16191e`, `--color-card` to `#1f2329`, and `--color-line` to `#2a2f36` for balanced dark contrast while preserving warm white text (`#f0eee9`) and warm amber accent (`#d6a36a`).
+- Added `line-height: 1.6` to `body` for consistent readability across sections, and updated `App.jsx`'s root container to `bg-canvas` so canvas color stays synchronized with CSS design tokens.
+
+### `src/components/common/SpaceBackdrop.jsx`
+- **Reduced Visual Noise:** Lowered star density from `460–1,350` down to `95–220` quiet stars (`Math.round((width * height) / 7200)`) so text and cards stay dominant.
+- **Refined Slow Scroll Parallax:** Three layers (`0.14x` distant, `0.34x` mid with `-0.025x` horizontal shift, `0.62x` foreground with `+0.035x` horizontal shift) plus very slow idle drift (`0.5–2.0px/s`) and soft twinkling on selected stars.

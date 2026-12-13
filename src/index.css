@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 /*
-  Design Tokens ("The Developer's Universe")
+  Design Tokens ("Creative Developer Universe")
   Tailwind v4 @theme registers these variables as utility classes:
   bg-canvas, bg-surface, bg-card, text-accent, text-ink, text-muted, border-line
 */
 @theme {
-  --color-canvas: #050608;
-  --color-surface: #181b1f;
-  --color-card: #22262b;
+  --color-canvas: #0a0c0f;
+  --color-surface: #16191e;
+  --color-card: #1f2329;
   --color-accent: #d6a36a;
   --color-ink: #f0eee9;
   --color-muted: #92969a;
-  --color-line: #2b3036;
+  --color-line: #2a2f36;
 
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -21,7 +21,7 @@
 
 @layer base {
   html {
-    background-color: #050608;
+    background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
     scroll-padding-top: 5rem;
@@ -29,7 +29,8 @@
 
   body {
     margin: 0;
-    background-color: #050608;
+    background-color: var(--color-canvas);
+    line-height: 1.6;
     overflow-x: hidden;
   }
 

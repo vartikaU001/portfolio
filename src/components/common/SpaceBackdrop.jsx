@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion, useScroll } from 'framer-motion';
 
-// Deterministic Mulberry32 PRNG so star positions stay natural and consistent across loads
+// Deterministic Mulberry32 PRNG so star positions stay consistent across renders
 function createSeededRandom(seed) {
   let state = seed;
   return () => {
@@ -13,57 +13,58 @@ function createSeededRandom(seed) {
   };
 }
 
-// Wrap coordinates seamlessly into [0, span) so stars never run out while scrolling
+// Wrap coordinates seamlessly into [0, span) so parallax covers the entire scroll height
 function wrapCoord(value, span) {
   return ((value % span) + span) % span;
 }
 
-function createStarLayers(width, height) {
+function createSubtleStarLayers(width, height) {
   const rand = createSeededRandom(20261213);
-  const totalStars = Math.min(1350, Math.max(460, Math.round((width * height) / 1400)));
+  // Intentionally quiet density (95–220 stars) so content remains primary
+  const totalStars = Math.min(220, Math.max(95, Math.round((width * height) / 7200)));
 
   const layerConfigs = [
-    // Layer 0 (62%): Distant pinpoint stars — slowest vertical scroll parallax
+    // Layer 0 (65%): Tiny distant stars — slowest vertical parallax
     {
-      share: 0.62,
+      share: 0.65,
       minRadius: 0.45,
-      maxRadius: 0.9,
-      minAlpha: 0.18,
-      maxAlpha: 0.55,
-      scrollYFactor: 0.16,
+      maxRadius: 0.85,
+      minAlpha: 0.16,
+      maxAlpha: 0.42,
+      scrollYFactor: 0.14,
       scrollXFactor: 0,
-      driftX: -2.2,
-      driftY: -1.1,
-      twinkleChance: 0.12,
+      driftX: -0.9,
+      driftY: -0.5,
+      twinkleChance: 0.14,
       glowChance: 0,
     },
-    // Layer 1 (28%): Mid-distance stars — moderate vertical scroll + subtle horizontal shift
+    // Layer 1 (25%): Mid-distance stars — moderate vertical parallax + slight horizontal shift
     {
-      share: 0.28,
+      share: 0.25,
       minRadius: 0.85,
-      maxRadius: 1.4,
-      minAlpha: 0.42,
-      maxAlpha: 0.82,
-      scrollYFactor: 0.44,
-      scrollXFactor: -0.045,
-      driftX: -4.2,
-      driftY: -2.0,
-      twinkleChance: 0.28,
-      glowChance: 0.08,
+      maxRadius: 1.25,
+      minAlpha: 0.34,
+      maxAlpha: 0.65,
+      scrollYFactor: 0.34,
+      scrollXFactor: -0.025,
+      driftX: -1.6,
+      driftY: -0.9,
+      twinkleChance: 0.24,
+      glowChance: 0,
     },
-    // Layer 2 (10%): Foreground crisp & glowing stars — fastest scroll parallax
+    // Layer 2 (10%): Sparse brighter foreground stars — gentle faster parallax
     {
       share: 0.1,
-      minRadius: 1.25,
-      maxRadius: 2.05,
-      minAlpha: 0.68,
-      maxAlpha: 0.98,
-      scrollYFactor: 0.88,
-      scrollXFactor: 0.06,
-      driftX: 5.0,
-      driftY: -3.2,
-      twinkleChance: 0.38,
-      glowChance: 0.35,
+      minRadius: 1.2,
+      maxRadius: 1.75,
+      minAlpha: 0.55,
+      maxAlpha: 0.84,
+      scrollYFactor: 0.62,
+      scrollXFactor: 0.035,
+      driftX: 2.0,
+      driftY: -1.3,
+      twinkleChance: 0.35,
+      glowChance: 0.28,
     },
   ];
 
@@ -72,9 +73,9 @@ function createStarLayers(width, height) {
   for (const cfg of layerConfigs) {
     const count = Math.round(totalStars * cfg.share);
     for (let i = 0; i < count; i++) {
-      const shadeRoll = rand();
+      const tintRoll = rand();
       const color =
-        shadeRoll < 0.72 ? '255, 255, 255' : shadeRoll < 0.94 ? '224, 229, 236' : '240, 238, 233';
+        tintRoll < 0.78 ? '240, 238, 233' : tintRoll < 0.94 ? '210, 215, 224' : '214, 163, 106';
 
       stars.push({
         baseX: rand() * width,
@@ -87,7 +88,7 @@ function createStarLayers(width, height) {
         driftX: cfg.driftX,
         driftY: cfg.driftY,
         twinkles: rand() < cfg.twinkleChance,
-        twinkleSpeed: 0.7 + rand() * 1.4,
+        twinkleSpeed: 0.55 + rand() * 0.9,
         twinklePhase: rand() * Math.PI * 2,
         hasGlow: rand() < cfg.glowChance,
       });
@@ -97,7 +98,7 @@ function createStarLayers(width, height) {
   return stars;
 }
 
-// Dense, deep-space starfield with 3 scroll-reactive parallax layers rendered on a single GPU-friendly canvas
+// Quiet, refined deep-space starfield with slow scroll-reactive 3-layer parallax
 export default function SpaceBackdrop() {
   const canvasRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
@@ -112,7 +113,7 @@ export default function SpaceBackdrop() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let stars = createStarLayers(width, height);
+    let stars = createSubtleStarLayers(width, height);
     let animationFrameId = 0;
     const startTime = performance.now();
 
@@ -125,15 +126,15 @@ export default function SpaceBackdrop() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = createStarLayers(width, height);
+      stars = createSubtleStarLayers(width, height);
     }
 
     function drawFrame(now) {
       const elapsedSeconds = shouldReduceMotion ? 0 : (now - startTime) / 1000;
       const currentScrollY = shouldReduceMotion ? 0 : scrollY.get();
 
-      // Deep nearly-black cosmic canvas
-      ctx.fillStyle = '#050608';
+      // Quiet deep-space charcoal/black canvas
+      ctx.fillStyle = '#0a0c0f';
       ctx.fillRect(0, 0, width, height);
 
       for (let i = 0; i < stars.length; i++) {
@@ -150,15 +151,15 @@ export default function SpaceBackdrop() {
 
         let alpha = star.alpha;
         if (star.twinkles && !shouldReduceMotion) {
-          const pulse = 0.65 + 0.35 * Math.sin(elapsedSeconds * star.twinkleSpeed + star.twinklePhase);
+          const pulse = 0.72 + 0.28 * Math.sin(elapsedSeconds * star.twinkleSpeed + star.twinklePhase);
           alpha *= pulse;
         }
 
-        // Subtle soft halo on selected brighter stars
+        // Gentle atmospheric halo on sparse foreground stars
         if (star.hasGlow) {
-          ctx.fillStyle = `rgba(${star.color}, ${(alpha * 0.18).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${star.color}, ${(alpha * 0.14).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(x, y, star.radius * 3.1, 0, Math.PI * 2);
+          ctx.arc(x, y, star.radius * 2.8, 0, Math.PI * 2);
           ctx.fill();
         }
 

@@ -133,3 +133,10 @@
 
 **Q28: How does Tailwind's `motion-safe:animate-pulse` utility in `Footer.jsx` improve accessibility?**  
 **Answer:** Prefixing `animate-pulse` with `motion-safe:` wraps the animation inside `@media (prefers-reduced-motion: no-preference)`. If a visitor enables "Reduce motion" in their OS, the browser skips the pulse automatically without needing extra JavaScript.
+
+---
+
+### Recruiter Redesign Stage 1 Q&A
+
+**Q29: How did you tune the starfield so it feels atmospheric without hurting recruiter readability?**  
+**Answer:** I reduced the canvas star count to `95–220` (scaled by screen area), kept distant stars small (`0.45px–0.85px`) at low opacity (`0.16–0.42`), slowed parallax speeds (`0.14x`, `0.34x`, `0.62x`), and kept `App.jsx`'s `#0a0c0f` canvas unified with `--color-canvas` in `index.css`.
