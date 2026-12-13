@@ -12,7 +12,7 @@ import Contact from './components/sections/Contact.jsx';
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-canvas text-ink workspace-grid">
+    <div className="relative min-h-screen overflow-x-clip bg-[#050608] text-ink">
       <SpaceBackdrop />
 
       <div className="relative z-10">

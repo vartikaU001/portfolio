@@ -5,7 +5,7 @@ import { EXPERIENCES } from '../../data/experience.js';
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative border-b border-line py-20">
+    <section id="experience" className="relative border-b border-line/70 py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
@@ -15,34 +15,35 @@ export default function Experience() {
           />
         </Reveal>
 
-        <div className="relative space-y-8 border-l border-line pl-6 sm:pl-8">
+        {/* Refined Editorial Timeline (lighter background footprint so stars remain visible) */}
+        <div className="relative ml-2 space-y-10 border-l border-line pl-6 sm:ml-4 sm:pl-10">
           {EXPERIENCES.map((item, index) => (
             <Reveal key={item.id} delay={index * 0.08}>
               <article
-                className={`relative rounded-xl border p-6 transition-colors sm:p-7 ${
+                className={`relative rounded-xl border p-6 backdrop-blur-sm transition-colors sm:p-7 ${
                   item.current
-                    ? 'border-accent/45 bg-surface/90'
-                    : 'border-line bg-surface/70'
+                    ? 'border-accent/45 bg-surface/65'
+                    : 'border-line/80 bg-surface/40'
                 }`}
               >
-                {/* Timeline node marker */}
+                {/* Timeline node */}
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[31px] top-7 h-3.5 w-3.5 rounded-full border-2 border-canvas sm:-left-[39px] ${
+                  className={`absolute -left-[31px] top-7 h-3.5 w-3.5 rounded-full border-2 border-[#050608] sm:-left-[47px] ${
                     item.current
                       ? 'bg-accent ring-4 ring-accent/20'
-                      : 'bg-muted/60'
+                      : 'bg-card ring-2 ring-line'
                   }`}
                 />
 
-                <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
                       <h3 className="text-xl font-semibold text-ink">{item.role}</h3>
                       {item.current && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
                           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                          Current Role
+                          Current
                         </span>
                       )}
                     </div>
@@ -57,7 +58,7 @@ export default function Experience() {
                   </span>
                 </div>
 
-                <ul className="mt-5 space-y-2 border-t border-line pt-4">
+                <ul className="mt-4 space-y-2 border-t border-line/70 pt-4">
                   {item.responsibilities.map((point) => (
                     <li
                       key={point}
@@ -76,7 +77,7 @@ export default function Experience() {
                   {item.technologies.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-md border border-line bg-card px-2.5 py-1 font-mono text-xs text-ink/90"
+                      className="rounded-md border border-line bg-card/85 px-2.5 py-1 font-mono text-xs text-ink/90"
                     >
                       {tech}
                     </li>

@@ -41,3 +41,55 @@
 - Updated `Hero.jsx` and `src/data/profile.js` to position Vartika as an **Aspiring Software Developer** with transparent cutout + amber orbital rings.
 - Streamlined `About.jsx`, `Skills.jsx` (visual tech icon chips), `Experience.jsx` (current role visual distinction), `ProjectCard.jsx` (clickable 4-node architecture flow diagram), `Education.jsx` (vertical academic timeline, no cards), and `Achievements.jsx` (editorial hairline list, no cards).
 - Synced `docs/PROJECT_GUIDE.md`, `docs/FILE_BY_FILE_EXPLANATION.md`, `docs/ARCHITECTURE.md`, and `docs/LEARNING_NOTES.md`.
+
+## [Developer Galaxy — Stage 1] — 2026-12-13
+### Added
+- Created local Git baseline commit (`3bb93cb`) preserving working portfolio before redesign.
+- Added `src/assets/vartika-hero-cutout.png` from newly attached transparent portrait.
+- Added `starDrift`, `floatGlyph`, and `shootingStar` keyframes + reduced-motion rules in `src/index.css`.
+### Changed
+- Upgraded `src/components/common/SpaceBackdrop.jsx` with parametric SVG orbital mesh (`MESH_RINGS`), multi-depth star layers (`FAR_STARS`, `MID_STARS`), occasional shooting stars, and subtle outer-margin developer/Java glyphs.
+- Synced `docs/` files for Stage 1.
+
+## [Stage 1 Starfield Refinement] — 2026-12-13
+### Changed
+- Replaced wireframe mesh, nebula clouds, and developer glyphs in `src/components/common/SpaceBackdrop.jsx` with a 3-layer scroll-linked parallax starfield (`useScroll` + `useTransform`), ~297 deterministic white stars (`box-shadow` + twinkling `<span>` nodes), slow drifting particles, and 1 rare shooting star.
+- Streamlined `src/index.css` animations (`twinkle`, `drift`, `shootingStar`, `orbitSpin`) with `prefers-reduced-motion` support and lighter coordinate grid opacity.
+- Updated `docs/` files to reflect the scroll-linked parallax starfield implementation.
+
+## [Full-Page Parallax Galaxy Environment] — 2026-12-13
+### Changed
+- Upgraded `src/components/common/SpaceBackdrop.jsx` to a full-page (`absolute inset-0`) 4-layer scroll-reactive galaxy (`nebulaY`, `farY`, `midY`, `nearY`) with ~494 stars, navy/violet/indigo/amber nebula clouds, delicate orbital curves, cosmic dust, 4 diagonal shooting stars, and depth-layered developer glyphs (`Java`, `{ }`, `</>`, `() =>`, `;`).
+- Updated `src/App.jsx` outer container (`overflow-x-clip bg-[#07090d]`) and `src/index.css` keyframes (`twinkle`, `drift`, `floatGlyph`, `shootingStar`).
+- Synced `docs/` files.
+
+## [Stage 1 Starfield Canvas Match] — 2026-12-13
+### Changed
+- Rebuilt `src/components/common/SpaceBackdrop.jsx` using an HTML5 `<canvas>` starfield matching the dense deep-black white-star video reference (`460–1,350` deterministic stars across 3 scroll-reactive parallax layers, subtle twinkling, glow halos on selected foreground stars, zero nebula/mesh/symbols).
+- Updated `src/index.css` base canvas color (`#050608`) and removed unused nebula/shooting-star/glyph CSS rules.
+- Updated `src/App.jsx` background color token to `#050608` and synced `docs/`.
+
+## [Stage 2 — Hero Redesign] — 2026-12-13
+### Changed
+- Updated `src/components/sections/Hero.jsx` to render `src/assets/vartika-hero-cutout.png` inside layered orbital rings (tilted elliptical SVG orbit + counter-rotating circular tracks + subtle rim glow) alongside `"Aspiring Software Developer"` positioning and hover-lifted CTAs.
+- Synced `docs/` files for Stage 2.
+
+## [Stage 3 — Skills Marquee & Java Spotlight] — 2026-12-13
+### Added
+- Created `src/components/sections/TechMarquee.jsx` with seamless 2-row opposite-direction marquee, hover-pause, edge fade mask, reduced-motion static fallback, and shared `TechIcon` helper.
+- Added `marqueeLeft` and `marqueeRight` keyframes + hover-pause rules to `src/index.css`.
+### Changed
+- Updated `src/data/skills.js` and `src/components/sections/Skills.jsx` with Java-first Core Stack layout below the marquee.
+- Synced `docs/` files for Stage 3.
+
+## [Stage 4 — Projects Showcase & Timelines] — 2026-12-13
+### Changed
+- Redesigned `src/components/sections/ProjectCard.jsx` and `src/data/projects.js` with compact summaries, clickable 3-stage illustrative architecture/workflow diagrams (`React Frontend -> Spring Boot APIs -> MySQL` and Linkify URL/analytics workflow), tech badges, and `<AnimatePresence>` expandable details.
+- Polished `src/components/sections/Experience.jsx` and `src/components/sections/Education.jsx` timeline styling over the `#050608` starfield.
+- Synced `docs/` files for Stage 4.
+
+## [Stage 5 — Contact & Footer Redesign] — 2026-12-13
+### Changed
+- Redesigned `src/components/sections/Contact.jsx` around `"Let's build something together"` with prominent email CTA, Copy Email button, compact GitHub/LinkedIn buttons, and collapsible optional `mailto:` form (`showForm` + `<AnimatePresence>`).
+- Polished `src/components/layout/Footer.jsx` with `motion-safe:animate-pulse` indicator, `Aspiring Software Developer` subtitle, quick nav shortcuts, and `© 2026 Vartika Upadhyay` line.
+- Synced all `docs/` files and verified clean `npm run build`.
