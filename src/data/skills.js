@@ -1,5 +1,5 @@
-// Verified technical skills from resume — structured for the 2-row marquee
-// and the Java-first Core Stack layout (zero fake ratings or percentages).
+// Verified technical skills structured for the 2-row marquee,
+// the Java-first backend flow, frontend pairing, and 5 clean categories.
 
 export const MARQUEE_ROW_ONE = [
   'Java',
@@ -18,22 +18,53 @@ export const MARQUEE_ROW_TWO = [
   'Postman',
 ];
 
-export const CORE_STACK = {
-  primaryLanguage: {
+export const BACKEND_PIPELINE = [
+  {
     name: 'Java',
-    tag: 'Core Language',
-    focus: 'Object-oriented architecture, backend services, and Spring Boot APIs',
+    role: 'Core Language',
+    primary: true,
   },
-  backendAndData: {
-    title: 'Backend & Data',
-    items: ['Spring Boot', 'REST APIs', 'MySQL'],
+  {
+    name: 'Spring Boot',
+    role: 'Backend Framework',
+    primary: false,
   },
-  frontend: {
-    title: 'Frontend Engineering',
-    items: ['React.js', 'JavaScript', 'HTML', 'CSS'],
+  {
+    name: 'REST APIs',
+    role: 'Service Layer',
+    primary: false,
   },
-  tooling: {
-    title: 'Workflow & API Tooling',
+  {
+    name: 'MySQL',
+    role: 'Relational DB',
+    primary: false,
+  },
+];
+
+export const FRONTEND_PAIR = [
+  { name: 'React.js', role: 'Component UI' },
+  { name: 'JavaScript', role: 'Client Logic' },
+];
+
+export const SKILL_TAXONOMY = [
+  {
+    title: 'Programming Languages',
+    items: ['Java', 'JavaScript'],
+  },
+  {
+    title: 'Backend Development',
+    items: ['Spring Boot', 'REST APIs'],
+  },
+  {
+    title: 'Frontend Development',
+    items: ['React.js', 'HTML', 'CSS'],
+  },
+  {
+    title: 'Database',
+    items: ['MySQL'],
+  },
+  {
+    title: 'Developer Tools',
     items: ['Git', 'GitHub', 'Postman'],
   },
-};
+];

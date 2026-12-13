@@ -338,3 +338,17 @@
 - **Purpose:** Signature `"Inside My Developer Workspace"` section presenting your Java identity in a realistic IDE + Console Output layout.
 - **How Syntax Highlighting Works:** Instead of embedding fragile HTML strings with `dangerouslySetInnerHTML`, `JAVA_LINES` stores structured `{ text, cls, cursor }` token arrays per line. React maps each line with an explicit line-number gutter (`index + 1`) and renders each token safely in JSX—making XSS impossible and keeping code readable.
 - **Illustrative Terminal Output (`panelView` state):** Allows toggling between the illustrative `Output` console (`java VartikaUpadhyay // illustrative`) and `Structure` (explaining typed fields, OOP alignment with Spring Boot, and `buildSoftware()`), explicitly labeled as illustrative rather than claiming live JVM execution.
+
+---
+
+## Recruiter Redesign — Stage 3: JavaWorkspace Polish & Technology Stack Flow
+
+### `src/components/sections/JavaWorkspace.jsx` (Refinements)
+- Highlighted Line 4 (`String coreLanguage = "Java";`) with a left amber accent bar (`border-l-2 border-accent/80 bg-accent/[0.07]`) and status indicator (`Active: Ln 4 · Core Language`).
+- Clarified the Console Preview header with `// Illustrative output preview (static UI, not live JVM execution)` so nothing implies live server execution.
+- Tightened the right column (`lg:items-start` + 2-tile Backend Core / UI & Data summary strip) to eliminate unused vertical empty space.
+
+### `src/data/skills.js`, `src/components/sections/TechMarquee.jsx`, & `src/components/sections/Skills.jsx`
+- **Recognizable Icons (`TechIcon`):** Added crisp custom SVG marks for **Java**, **JavaScript (`JS`)**, **HTML**, **CSS**, and **React.js**, paired with Lucide icons for **Spring Boot**, **REST APIs**, **MySQL**, **Git**, **GitHub**, and **Postman**.
+- **2-Row Marquee:** Seamless opposite-direction horizontal ticker with hover-pause and `prefers-reduced-motion` static fallback.
+- **Java-First Stack Flow (`BACKEND_PIPELINE` + `FRONTEND_PAIR`):** Visually connects `Java → Spring Boot → REST APIs → MySQL` with responsive directional arrows (`ArrowRight` on desktop, `ArrowDown` on mobile) alongside `React.js + JavaScript`, plus a hairline-divided `<dl>` taxonomy covering all 5 required categories with zero fake percentages.

@@ -1,17 +1,15 @@
 import { useReducedMotion } from 'framer-motion';
 import {
   ArrowLeftRight,
-  Braces,
   Code2,
   Database,
   GitBranch,
   Github,
-  Layers,
   Leaf,
   Send,
 } from 'lucide-react';
 
-// Recognizable technology icon helper shared between the marquee and Core Stack section
+// Recognizable technology SVG emblems shared across the marquee, stack flow, and taxonomy
 export function TechIcon({ name, className = 'h-4 w-4 text-accent' }) {
   const key = name.toLowerCase();
 
@@ -19,17 +17,17 @@ export function TechIcon({ name, className = 'h-4 w-4 text-accent' }) {
     return (
       <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
-          d="M5 12h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4Z"
+          d="M5 12h10.5v3.5a4.5 4.5 0 0 1-4.5 4.5H9.5A4.5 4.5 0 0 1 5 15.5V12Z"
           stroke="currentColor"
           strokeWidth="1.6"
         />
         <path
-          d="M16 13h1.5a2.5 2.5 0 0 1 0 5H16"
+          d="M15.5 13H17a2.25 2.25 0 0 1 0 4.5h-1.5"
           stroke="currentColor"
           strokeWidth="1.6"
         />
         <path
-          d="M8.5 8.5c0-1.4 1.5-1.9 1.5-3.5M12.5 8.5c0-1.4 1.5-1.9 1.5-3.5"
+          d="M8.5 8.5c0-1.4 1.5-1.9 1.5-3.5M12 8.5c0-1.4 1.5-1.9 1.5-3.5"
           stroke="currentColor"
           strokeWidth="1.5"
           strokeLinecap="round"
@@ -39,7 +37,30 @@ export function TechIcon({ name, className = 'h-4 w-4 text-accent' }) {
   }
 
   if (key === 'javascript') {
-    return <Braces className={className} aria-hidden="true" />;
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect
+          x="3"
+          y="3"
+          width="18"
+          height="18"
+          rx="3"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+        <text
+          x="12"
+          y="15.5"
+          textAnchor="middle"
+          fill="currentColor"
+          fontSize="8.5"
+          fontWeight="700"
+          fontFamily="monospace"
+        >
+          JS
+        </text>
+      </svg>
+    );
   }
 
   if (key.includes('react')) {
@@ -81,8 +102,44 @@ export function TechIcon({ name, className = 'h-4 w-4 text-accent' }) {
     return <Database className={className} aria-hidden="true" />;
   }
 
+  if (key === 'html') {
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M4 3h16l-1.4 15.2L12 21l-6.6-2.8L4 3Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M9 10l-2 2 2 2M15 10l2 2-2 2"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
   if (key === 'css') {
-    return <Layers className={className} aria-hidden="true" />;
+    return (
+      <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M4 3h16l-1.4 15.2L12 21l-6.6-2.8L4 3Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M8.5 9h7l-1 3H9.5l.5 3 2 .8 2-.8.3-1.5"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
   }
 
   if (key === 'git') {
@@ -107,7 +164,7 @@ function MarqueeChip({ label }) {
     <span
       className={`inline-flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2 font-mono text-xs tracking-wide transition-colors ${
         isJava
-          ? 'border-accent/60 bg-accent/15 text-ink shadow-[0_0_18px_rgba(214,163,106,0.12)]'
+          ? 'border-accent/65 bg-accent/15 text-ink shadow-[0_0_16px_rgba(214,163,106,0.12)]'
           : 'border-line bg-surface/85 text-ink/90 hover:border-accent/45'
       }`}
     >
@@ -118,7 +175,6 @@ function MarqueeChip({ label }) {
 }
 
 function MarqueeRow({ items, direction = 'left' }) {
-  // Repeat items twice per half so wide desktop monitors stay completely filled during -50% translation
   const halfTrack = [...items, ...items];
   const trackClass =
     direction === 'left' ? 'marquee-track-left' : 'marquee-track-right';

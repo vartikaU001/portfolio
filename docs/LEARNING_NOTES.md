@@ -190,3 +190,12 @@ Open `src/components/sections/Contact.jsx` and trace what happens line-by-line w
 - Refined `Hero.jsx` and `src/data/profile.js` with recruiter-ready `"Aspiring Software Developer"` messaging (`"Hi, I'm Vartika."`) and clean `vartika-hero-cutout.png` framing.
 - Created `JavaWorkspace.jsx` featuring a realistic `VartikaUpadhyay.java` IDE editor (file tab, Java badge, line numbers, blinking cursor, syntax highlighting), an illustrative Console Output / Structure toggle panel, and a concise `"Why Java First"` explanation.
 - Wired `<JavaWorkspace />` into `App.jsx` directly below `<Hero />`.
+
+---
+
+## Recruiter Redesign — Stage 3: JavaWorkspace Refinements & Technology Stack
+
+### What We Built
+- Balanced `JavaWorkspace.jsx` (active-line highlight on Line 4, explicit static preview disclaimer, compact 2-tile summary eliminating bottom dead space).
+- Expanded `TechIcon` with recognizable `JS`, `HTML`, and `CSS` SVGs alongside `Java` and `React.js`.
+- Built the `Java → Spring Boot → REST APIs → MySQL` backend flow, `React.js + JavaScript` frontend stack, and 5-category `<dl>` taxonomy below the 2-row marquee in `Skills.jsx`.

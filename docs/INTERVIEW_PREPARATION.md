@@ -143,3 +143,6 @@
 
 **Q30: Why did you represent the `VartikaUpadhyay.java` syntax highlighting in `JavaWorkspace.jsx` as a structured `JAVA_LINES` token array instead of using `dangerouslySetInnerHTML`?**  
 **Answer:** Using `dangerouslySetInnerHTML` injects raw HTML strings into the DOM, which increases maintenance fragility and XSS risk if dynamic text is ever introduced. Storing structured `{ text, cls }` tokens inside `JAVA_LINES` lets React render every line cleanly through standard JSX escaping while preserving exact color tokens and line numbers.
+
+**Q31: Why did you use a semantic `<dl>` (description list) with `<dt>` and `<dd>` for the 5 skill categories in `Skills.jsx`?**  
+**Answer:** Each skill group pairs a category term (`Programming Languages`, `Backend Development`, etc.) with its list of technologies. Using semantic `<dl>`, `<dt>`, and `<dd>` conveys that key-value relationship clearly to assistive technologies while keeping the visual styling clean with `divide-y divide-line`.

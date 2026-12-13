@@ -106,3 +106,10 @@
 ### Changed
 - Updated `src/data/profile.js` and `src/components/sections/Hero.jsx` with refined Aspiring Software Developer positioning and `Workspace` nav anchor.
 - Wired `<JavaWorkspace />` into `src/App.jsx` and synced `docs/`.
+
+## [Recruiter Redesign — Stage 3] — 2026-12-13
+### Changed
+- Refined `src/components/sections/JavaWorkspace.jsx` (Line 4 active-line highlight, explicit non-execution disclaimer in Console Preview, balanced right-column layout).
+- Enhanced `src/components/sections/TechMarquee.jsx` icons (`JS`, `HTML`, `CSS`, `Java`, `React.js`).
+- Redesigned `src/data/skills.js` and `src/components/sections/Skills.jsx` with `Java -> Spring Boot -> REST APIs -> MySQL` backend flow, `React.js + JavaScript` frontend panel, and semantic `<dl>` 5-category taxonomy.
+- Synced `docs/` files for Stage 3.
