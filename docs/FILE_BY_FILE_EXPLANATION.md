@@ -114,18 +114,17 @@
   - `useEffect` attaches a `keydown` listener on `window` only while `isMenuOpen` is `true`, closing the menu when `Escape` is pressed and cleaning up the listener on unmount/close (`return () => window.removeEventListener(...)`).
 - **Accessibility:** Uses `aria-expanded={isMenuOpen}`, `aria-controls="mobile-navigation"`, and descriptive `aria-label` strings.
 
-### `src/components/sections/Hero.jsx`
-- **Purpose:** First-impression introduction with your real circular portrait (`src/assets/vartika-profile.jpg`), degree specialization, technical focus, and primary CTAs.
+### `src/components/sections/Hero.jsx` (Stage 2 Redesign)
+- **Purpose:** Creates an atmospheric focal introduction pairing your `"Aspiring Software Developer"` positioning with your newly attached transparent portrait (`src/assets/vartika-hero-cutout.png`).
 - **Key Implementation Details:**
-  - Uses a 12-column CSS grid (`lg:grid-cols-12`), assigning 7 columns (`lg:col-span-7`) to copy/buttons and 5 columns (`lg:col-span-5`) to the centered circular portrait (`flex justify-center lg:justify-end`).
-  - **Circular Crop & Sizing:** Responsive circle sizes (`h-64 w-64 sm:h-72 sm:w-72 lg:h-[340px] lg:w-[340px]`) keep the portrait prominent on mobile and balanced on desktop. `rounded-full` (`border-radius: 50%`), `object-cover` (`object-fit: cover`), and `object-[50%_20%]` (`object-position`) keep your face naturally centered without distortion.
-  - **Depth & Framing Layers:**
-    1. Soft radial glow behind the portrait (`radial-gradient` using `rgba(214, 163, 106, 0.14)` fading to transparent).
-    2. Second subtle offset outline (`translate-x-3 translate-y-3 rounded-full border border-accent/25`) that gently shifts on `group-hover`.
-    3. Thin warm amber ring (`border-[1.5px] border-accent/80 bg-canvas p-1.5`) framing the image.
-    4. Single bottom-centered pill badge (`Software Developer`) positioned with `absolute bottom-0 left-1/2 -translate-x-1/2`.
-  - `loading="eager"` ensures your portrait loads immediately above the fold.
-  - Includes **View Projects** (`#projects`), **Download Resume** (`download={PROFILE.resumeFilename}`), and **Contact Me** (`#contact`), plus verified GitHub & LinkedIn links (no phone number).
+  - **Left Column (`lg:col-span-7`):** Displays the `"Aspiring Software Developer"` pill (`PROFILE.roleTitle`), greeting `"Hi, I'm"`, prominent `h1` name, `PROFILE.headline`, core technology summary (`Java · Spring Boot · React.js · MySQL · REST APIs`), three CTAs (`View Projects`, `Download Resume`, `Contact Me`), and verified `Mumbai, Maharashtra`, `GitHub`, and `LinkedIn` links (zero phone number).
+  - **Right Column (`lg:col-span-5`):**
+    1. Radial warm-amber backlight (`rgba(214, 163, 106, 0.18)`) separating your dark blazer cleanly from `#050608` deep space.
+    2. Tilted elliptical SVG orbital ring (`transform="rotate(-18 200 205)"`) adding 3D depth behind the portrait.
+    3. Two counter-rotating circular orbital rings (`orbit-spin-reverse` dashed outer ring + `orbit-spin` amber inner ring with a subtle satellite dot).
+    4. `vartika-hero-cutout.png` inside a circular frame with `[mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)]` so the bottom blazer edge fades smoothly into space, plus `group-hover:scale-[1.03]`.
+    5. Restrained `"B.E. CSE · 2026"` pill at the bottom rim.
+  - **Accessibility:** `useReducedMotion()` disables entrance transitions and orbital spin classes when reduced motion is preferred.
 
 ### `src/components/sections/About.jsx`
 - **Purpose:** Section `01` — presents your narrative bio (`PROFILE.about.map(...)`) alongside 3 focus cards (`Full-Stack Engineering`, `API Integration & Debugging`, `Database & Security Foundations`).
@@ -194,3 +193,123 @@
 - **`ProjectCard.jsx`:** Displays a clickable 4-node visual Architecture Pipeline (`Monitor` -> `Shield` -> `Server` -> `Database`) with `activeStep` state, concise overview + feature bullets, tech chips, and Linkify's verified Live Demo link.
 - **`Education.jsx`:** Replaced rectangular cards with a vertical editorial academic timeline (`<ol className="border-l border-line">`), highlighting `B.E. Computer Science Engineering (Cyber Security)` (`2026 | CGPA: 9.61`) above `HSC` and `SSC`.
 - **`Achievements.jsx`:** Replaced rectangular cards with a hairline-divided editorial list (`divide-y divide-line border-y border-line`) with icons and category labels.
+
+---
+
+## Developer Galaxy Redesign — Stage 1 (Portrait Asset & Galaxy Backdrop)
+
+### `src/assets/vartika-hero-cutout.png`
+- **Purpose:** Clean `1024×1024` 32-bit ARGB transparent portrait copied directly from your newly provided image while preserving `vartika-profile.jpg` as backup.
+
+### `src/index.css` (Stage 1 Additions)
+- **Purpose:** Adds GPU-composited `@keyframes` for the Developer Galaxy backdrop while preserving exact palette variables.
+- **Key Animations:**
+  - `starDrift`: Translates starfield layers smoothly (`translate3d(-18px, -12px, 0)`) at differing speeds (`64s` vs `42s`) for subtle depth parallax.
+  - `shootingStar`: Keeps streak invisible for 84% of a 15s–22s cycle (`opacity: 0`), then glides diagonally (`rotate(24deg)`) with a brief `opacity: 0.85` peak.
+  - `floatGlyph`: Gently floats monospace developer glyphs (`21s`–`28s`).
+  - All animation classes are disabled under `@media (prefers-reduced-motion: reduce)`.
+
+### `src/components/common/SpaceBackdrop.jsx` (Stage 1 Upgrade)
+- **Purpose:** Renders a fixed, non-interactive (`pointer-events-none z-0`) multi-layered cosmic backdrop behind `App.jsx`.
+- **Layers:**
+  1. Soft radial edge vignette (`rgba(10, 12, 14, 0.55)`) + subtle nebula glows.
+  2. Parametric SVG orbital mesh (`MESH_RINGS`) generated with `Array.from({ length: 18 }, ...)` using `Math.cos` / `Math.sin` for curved architectural depth.
+  3. Two depth starfield layers (`FAR_STARS` + `MID_STARS`) drifting at different speeds (`64s` and `42s`).
+  4. Slow floating micro-particles (`PARTICLES`) and two staggered occasional `.shooting-star` streaks.
+  5. Five subtle monospace glyphs (`{ }`, `</>`, `Java`, `;`, `() =>`) visible only on wide viewports (`hidden xl:block`) in outer margins at `6%–9%` opacity so readability is unaffected.
+
+---
+
+## Interactive Scrolling Starfield Update (`SpaceBackdrop.jsx` & `index.css`)
+
+### `src/components/common/SpaceBackdrop.jsx`
+- **Purpose:** Renders a deep black space starfield with ~297 tiny white stars across 3 scroll-linked parallax depth layers—without wireframe meshes, planets, bright nebula clouds, or floating text symbols.
+- **How Scroll-Linked Parallax Works:**
+  - Calls `const { scrollYProgress } = useScroll()` (Framer Motion), which tracks document scroll from `0` (top) to `1` (bottom) using a `MotionValue` outside React state—meaning scrolling triggers **zero React re-renders**.
+  - Maps `scrollYProgress` into 3 separate vertical translations via `useTransform`:
+    - `farY`: `'0vh'` → `'-40vh'` (slowest background stars)
+    - `midY`: `'0vh'` → `'-95vh'` (moderate midground stars)
+    - `nearY`: `'0vh'` → `'-155vh'` (fastest foreground stars)
+  - Each `<motion.div>` layer spans `h-[260vh]`, so even at maximum scroll (`-155vh`), `105vh` remains visible—covering 100% of the viewport continuously from Hero through Contact.
+- **Performance Optimization (`generateStarField`):**
+  - Uses a deterministic Mulberry32 seeded PRNG (`createSeededRandom`) at module load to build 3 CSS `box-shadow` strings (`140` far + `85` mid + `40` near = `265` stars rendered inside just **3 DOM nodes**), paired with `32` individual twinkling `<span>` stars, `5` drifting micro-particles, and `1` rare `24s`-cycle shooting star.
+- **Accessibility:** `useReducedMotion()` disables parallax transforms, twinkling, drifting, and shooting stars when reduced motion is preferred.
+
+---
+
+## Full-Page Parallax Galaxy Environment (`SpaceBackdrop.jsx`, `index.css`, `App.jsx`)
+
+### `src/App.jsx` (Container Change)
+- Changed root wrapper from `bg-canvas workspace-grid` to `overflow-x-clip bg-[#07090d] text-ink` so `SpaceBackdrop` spans the full document height (`absolute inset-0`) without breaking `Navbar`'s `position: sticky` (`overflow-x-clip` clips horizontal overflow without creating a scroll container).
+
+### `src/components/common/SpaceBackdrop.jsx`
+- **Full-Page Multi-Layer Parallax (`absolute inset-0`, NOT `position: fixed`):**
+  - **Layer 0 (`nebulaY: 0% → +10%`):** Layered deep navy, violet, indigo, and subtle warm amber nebula clouds distributed from Hero down to Contact.
+  - **Layer 1 (`farY: 0% → +14%`):** 260 distant crisp SVG stars + 3 delicate dashed/solid orbital arcs lagging slightly behind page scroll (`-top-[24%] h-[145%]`).
+  - **Layer 2 (`midY: 0% → -15%`):** 140 medium stars + 42 CSS twinkling stars + mid-depth developer glyphs (`Java`, `() =>`) moving faster than distant stars.
+  - **Layer 3 (`nearY: 0% → -30%`):** 52 brighter foreground stars with `<radialGradient>` white/amber glow halos + floating cosmic dust + 4 staggered diagonal shooting stars + foreground glyphs (`{ }`, `</>`, `;`).
+- **Why this feels clearly noticeable on scroll:** Because the container scrolls 1:1 with the document, adding `+14%` to the background layer and `-30%` to the foreground layer creates ~44% of total document height in relative separation between far and near space layers while keeping every edge covered (`145%`, `142%`, `160%` layer heights).
+
+---
+
+## Dense Scroll-Reactive Starfield Canvas (`SpaceBackdrop.jsx` & `index.css`)
+
+### `src/components/common/SpaceBackdrop.jsx`
+- **Purpose:** Renders a realistic, dense deep-space starfield (`#050608`) matching your video reference using a single HTML5 `<canvas>` driven by Framer Motion's `useScroll` (`scrollY` MotionValue) and `requestAnimationFrame`.
+- **Why Canvas + `scrollY` Wrapping Instead of Hundreds of SVG/DOM Nodes:**
+  - Drawing `460`–`1,350` crisp stars (scaled dynamically to screen area) onto a single `<canvas>` avoids heavy DOM/SVG layout overhead and maintains smooth 60 FPS scrolling on both desktop and mobile.
+  - Because each star's `x` and `y` position wraps seamlessly via `wrapCoord(value, span)` across viewport width/height, the starfield **never stops or ends early**, covering the full document height continuously from Hero to Contact while feeling like continuous travel through space.
+- **3 Independent Scroll Parallax Layers (`createStarLayers`):**
+  - **Distant Layer (`62%` of stars):** Tiny `0.45px–0.9px` stars (`scrollYFactor: 0.16`) moving slowly as you scroll.
+  - **Midground Layer (`28%` of stars):** Medium `0.85px–1.4px` stars (`scrollYFactor: 0.44`, `scrollXFactor: -0.045`) moving moderately with slight horizontal parallax.
+  - **Foreground Layer (`10%` of stars):** Brighter `1.25px–2.05px` stars with subtle white glow halos (`scrollYFactor: 0.88`, `scrollXFactor: 0.06`) moving noticeably faster past deeper layers.
+- **Zero React Re-Renders & Reduced Motion:**
+  - `scrollY.get()` reads Framer Motion's `MotionValue` directly inside `requestAnimationFrame` without triggering React state updates.
+  - When `useReducedMotion()` is `true`, `SpaceBackdrop` renders a single static frame once on mount/resize without scroll parallax or twinkling loops.
+
+---
+
+## Stage 3 — Technology Marquee & Java-First Core Stack
+
+### `src/data/skills.js`
+- Exports `MARQUEE_ROW_ONE` (`Java`, `Spring Boot`, `REST APIs`, `MySQL`, `React.js`, `JavaScript`), `MARQUEE_ROW_TWO` (`HTML`, `CSS`, `Git`, `GitHub`, `Postman`), and `CORE_STACK` separating your primary language (`Java`), backend/data (`Spring Boot`, `REST APIs`, `MySQL`), frontend (`React.js`, `JavaScript`, `HTML`, `CSS`), and tooling (`Git`, `GitHub`, `Postman`).
+
+### `src/components/sections/TechMarquee.jsx`
+- **Purpose:** Renders a seamless two-row infinite technology marquee moving in opposite directions, plus exports the shared `TechIcon` SVG/Lucide component.
+- **How the Seamless Loop Works:**
+  - `MarqueeRow` duplicates items twice per half (`halfTrack = [...items, ...items]`) and renders two side-by-side tracks (`a` and `b`, with `aria-hidden="true"` on the duplicate `b` track so screen readers do not read every skill twice).
+  - `@keyframes marqueeLeft` translates from `0` to `-50%` (the exact width of track `a`) and snaps invisibly back to `0` where track `b` looks identical.
+  - `@keyframes marqueeRight` translates from `-50%` to `0` in reverse.
+  - `.marquee-row:hover .marquee-track-left / -right` pauses animation smoothly (`animation-play-state: paused`).
+  - `[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]` softly fades left and right edges.
+  - When `useReducedMotion()` is true, `TechMarquee` renders a static wrapped list without duplicates.
+
+### `src/components/sections/Skills.jsx`
+- **Purpose:** Displays the `TechMarquee` above a compact 12-column `Java`-first Core Stack layout (`lg:col-span-5` spotlighting **Java** + Backend & Data, alongside `lg:col-span-7` Frontend Engineering and Workflow & API Tooling)—with zero synthetic proficiency percentages.
+
+---
+
+## Stage 4 — Projects Showcase & Timeline Refinements
+
+### `src/data/projects.js`
+- Added concise `summary`, `diagramLabel` (`"Illustrative Architecture"` / `"Illustrative Workflow"`), and 3-stage `diagramSteps` (`React Frontend` → `Spring Boot APIs` → `MySQL Database` for SupportFlow; `React + Axios` → `Spring Security` → `MySQL + JPA` for Linkify) while keeping all implemented `features` and Linkify's verified `liveUrl`.
+
+### `src/components/sections/ProjectCard.jsx`
+- **Compact Product Showcase:** Shows project index, title, subtitle, verified Live Demo button (Linkify only), concise 2-line summary, interactive 3-stage `ProjectIllustration`, and tech stack pills.
+- **Expandable Implementation Details:** Uses `const [isExpanded, setIsExpanded] = useState(false)` with Framer Motion `<AnimatePresence>` to expand/collapse the Problem statement and full Implemented Features checklist on click—keeping cards compact and balanced on desktop.
+
+### `src/components/sections/Experience.jsx` & `src/components/sections/Education.jsx`
+- Polished translucent editorial timeline panels (`bg-surface/65` & `bg-surface/40` with `backdrop-blur-sm`) and `#050608`-bordered timeline nodes so the scrolling starfield shows cleanly around the timelines.
+
+---
+
+## Stage 5 — Contact Redesign & Compact Polished Footer
+
+### `src/components/sections/Contact.jsx`
+- **Purpose:** Section `07` — presents a strong `"Let's build something together"` CTA alongside verified email, GitHub, LinkedIn, and Mumbai location, plus an optional collapsible `mailto:` composer.
+- **Key Mechanics:**
+  - `showForm` state (`useState(false)`) keeps the section airy by default; clicking **Compose Message** reveals the form cleanly via `<AnimatePresence>`.
+  - `validateForm()`, `handleCopyEmail()`, `useEffect` 2-second `"Copied"` reset timer, `encodeURIComponent` `mailto:` construction, and the honest `openedMailClient` notice remain intact—with zero fake success claims and zero phone numbers.
+
+### `src/components/layout/Footer.jsx`
+- **Purpose:** Compact footer featuring a subtle `motion-safe:animate-pulse` accent indicator, your name and `"Aspiring Software Developer"` title, quick navigation links, verified icon buttons, a back-to-top anchor, and `© 2026 Vartika Upadhyay. All rights reserved.`

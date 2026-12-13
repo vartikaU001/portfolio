@@ -95,3 +95,81 @@ Open `src/components/sections/Contact.jsx` and trace what happens line-by-line w
 2. **CSS Custom Properties Inside Inline Styles (`--twinkle-duration`):** Passing per-star timing via CSS variables lets one reusable `.star-twinkle` CSS class animate 25 stars at different speeds.
 3. **CSS `mask-image` Gradient Fade:** Softly blending the bottom edge of a transparent PNG cutout into a dark canvas without adding hard rectangular borders.
 4. **GPU-Friendly Animations:** Animating `opacity` and `transform` (`translate3d`, `rotate`, `scale`) avoids expensive browser layout reflows.
+
+---
+
+## Developer Galaxy Redesign — Stage 1: Backup, Cutout Asset & Galaxy Backdrop
+
+### What We Built
+- Created a local Git baseline commit (`3bb93cb`) so you can safely inspect or revert any future change.
+- Copied your newly attached transparent portrait into `src/assets/vartika-hero-cutout.png` (keeping `vartika-profile.jpg` preserved).
+- Upgraded `src/index.css` and `src/components/common/SpaceBackdrop.jsx` with a parametric orbital mesh, 2-depth drifting starfields, floating particles, occasional shooting stars, and subtle outer-margin developer/Java glyphs.
+
+---
+
+## Starfield Refinement — Scroll-Linked 3-Layer Parallax
+
+### What Changed
+- Reworked `SpaceBackdrop.jsx` and `index.css` to replace static orbital meshes/glyphs with a deep black space sky filled with ~297 subtle white stars across 3 scroll-linked parallax depth layers (`farY`, `midY`, `nearY`), independent gentle twinkles, slow particles, and 1 rare shooting star.
+
+### Concepts Learned
+1. **Framer Motion `MotionValue` (`useScroll` + `useTransform`):** Animating scroll parallax directly on the DOM compositor without triggering React re-renders.
+2. **Overscan Sizing (`h-[260vh]`):** Ensuring a parallax layer moving `-155vh` never runs out of stars before the bottom of the viewport (`260 - 155 = 105vh > 100vh`).
+3. **Seeded PRNG (`Mulberry32`) + CSS `box-shadow`:** Rendering hundreds of deterministic responsive (`vw`/`vh`) stars inside 3 DOM elements.
+
+---
+
+## Full-Page Parallax Galaxy Upgrade
+
+### What Changed
+- Upgraded `SpaceBackdrop.jsx`, `index.css`, and `App.jsx`'s outer wrapper so the galaxy spans the full document height (`absolute inset-0`) with 4 distinct scroll-linked layers (`nebulaY`, `farY`, `midY`, `nearY`), ~494 stars (distant, medium, twinkling, and radial-glow foreground), deep navy/violet/indigo/amber nebulas, cosmic dust, 4 staggered diagonal shooting stars, and subtle depth-separated developer glyphs.
+
+### Concepts Learned
+1. **`overflow-x-clip` vs `overflow-hidden`:** Preserving `position: sticky` on `Navbar` while clipping horizontal overflow.
+2. **SVG `<radialGradient>` Star Halos:** Giving foreground stars soft atmospheric glow inside a single scalable vector layer.
+3. **Overscan Height Math:** Sizing `h-[145%]` / `h-[160%]` containers so `+14%` and `-30%` scroll transforms never reveal empty borders at either end of the page.
+
+---
+
+## Dense Starfield Reference Match (`SpaceBackdrop.jsx`)
+
+### What Changed
+- Replaced the nebula/orbital/glyph backdrop with a dense, deep-black (`#050608`) white-star canvas inspired directly by your second video reference.
+- Implemented 3 independent parallax star layers (`0.16x`, `0.44x`, `0.88x` scroll speed + subtle horizontal drift on mid/foreground stars) with seamless coordinate wrapping across the entire scroll journey.
+
+### Concepts Learned
+1. **HTML5 `<canvas>` + `devicePixelRatio`:** Scaling `canvas.width = width * dpr` and `ctx.setTransform(dpr, ...)` keeps tiny `0.5px`–`2px` stars razor sharp on Retina screens.
+2. **Modulo Coordinate Wrapping (`((v % span) + span) % span`):** Allows stars to wrap seamlessly around viewport boundaries regardless of document height.
+3. **Reading `MotionValue.get()` inside `requestAnimationFrame`:** Connects Framer Motion's scroll tracker to a `<canvas>` draw loop with zero React re-renders.
+
+---
+
+## Stage 2 — Hero Section Redesign
+
+### What We Built
+- Switched `Hero.jsx` to import `src/assets/vartika-hero-cutout.png` (preserving `vartika-profile.jpg` as backup).
+- Paired `"Aspiring Software Developer"` and `"Hi, I'm Vartika Upadhyay"` with a tilted elliptical SVG orbit, counter-rotating dashed and solid orbital rings, warm radial rim glow, and smooth bottom-edge gradient mask.
+
+---
+
+## Stage 3 — Skills Marquee & Java Spotlight
+
+### What We Built
+- Created `TechMarquee.jsx` with shared `TechIcon` emblems and two opposite-direction infinite marquee rows.
+- Redesigned `Skills.jsx` and `src/data/skills.js` to spotlight **Java** as your core language alongside Backend & Data, Frontend Engineering, and Workflow & API Tooling—without artificial percentage bars.
+
+---
+
+## Stage 4 — Projects Showcase, Experience & Education
+
+### What We Built
+- Upgraded `ProjectCard.jsx` and `src/data/projects.js` into compact product showcases with clickable 3-stage illustrative architecture/workflow diagrams and `<AnimatePresence>` expandable implementation details.
+- Refined `Experience.jsx` and `Education.jsx` timelines with subtle translucent surface depth (`backdrop-blur-sm`) and `#050608`-bordered timeline markers.
+
+---
+
+## Stage 5 — Contact Redesign, Footer & Final Verification
+
+### What We Built
+- Redesigned `Contact.jsx` around `"Let's build something together"` with prominent direct email action, Copy Email feedback, compact GitHub/LinkedIn links, and an optional collapsible `mailto:` form (`showForm` + `<AnimatePresence>`).
+- Polished `Footer.jsx` with `motion-safe:animate-pulse` status indicator, `"Aspiring Software Developer"`, navigation shortcuts, verified links, and copyright line.

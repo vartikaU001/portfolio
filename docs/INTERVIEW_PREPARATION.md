@@ -95,3 +95,41 @@
 
 **Q18: How did you create a perfect circular portrait without distorting your photo, and how did you layer the rings and glow?**  
 **Answer:** I sized the portrait frame as an equal width/height square (`h-64 w-64 sm:h-72 sm:w-72 lg:h-[340px] lg:w-[340px]`) and applied `rounded-full` (`border-radius: 50%`) together with `object-cover` (`object-fit: cover`) and `object-[50%_20%]` (`object-position`) so the photo fills the circle proportionally with the face centered. Behind the frame, two `aria-hidden="true"` `pointer-events-none` absolute layers add a subtle radial amber glow and a slightly offset circular outline (`translate-x-3 translate-y-3`) for depth, with Tailwind `group` / `group-hover:` driving smooth hover transitions in pure CSS.
+
+---
+
+### Developer Galaxy Stage 1 Q&A
+
+**Q19: How did you create a parametric orbital mesh in `SpaceBackdrop.jsx` without writing 18 manual `<ellipse>` tags?**  
+**Answer:** I used `Array.from({ length: 18 }, (_, i) => ...)` with `Math.cos(i * 0.24)` and `Math.sin(i * 0.24)` to compute shifted center coordinates, radii, and rotation angles into a `MESH_RINGS` array, then mapped over `MESH_RINGS` in JSX. That keeps the code clean, deterministic, and easy to tune in one place.
+
+**Q20: Why do the shooting stars and drifting stars animate using `transform: translate3d(...)` and `opacity` instead of `top` and `left`?**  
+**Answer:** Changing `top` or `left` forces the browser to recalculate page layout on every animation frame, which hurts scroll performance. Animating `transform` (`translate3d`) and `opacity` runs on the GPU compositor layer, keeping animations smooth and lightweight.
+
+---
+
+### Interactive Scrolling Starfield Q&A
+
+**Q21: Why did you use Framer Motion's `useScroll` + `useTransform` instead of `window.addEventListener('scroll', ...)` with `useState`?**  
+**Answer:** Calling `setState` inside a `scroll` event listener forces React to re-render on every scroll tick, which causes lag—especially on mobile. Framer Motion's `useScroll()` updates a `MotionValue` outside React's state cycle, and `useTransform` drives GPU `transform: translateY` directly on the 3 `<motion.div>` star layers with zero React re-renders.
+
+**Q22: How did you render nearly 300 stars smoothly without creating 300 DOM nodes?**  
+**Answer:** I wrote a deterministic seeded generator (`generateStarField`) that builds a single comma-separated CSS `box-shadow` string using `vw` and `vh` units (`140` far + `85` mid + `40` near stars) on just 3 tiny `<div>` elements, and reserved individual `<span>` nodes only for the 32 stars that twinkle independently.
+
+**Q23: Why did you place `SpaceBackdrop` inside `absolute inset-0` on `App.jsx` using `overflow-x-clip` instead of keeping `position: fixed` or using `overflow-hidden`?**  
+**Answer:** Using `absolute inset-0` makes the galaxy naturally span the full page height across every section instead of feeling stuck inside the viewport, and `useTransform(scrollYProgress)` layers `+14%` (far) through `-30%` (foreground) relative parallax on top so nearer stars and dust visibly overtake distant stars as you scroll. I used `overflow-x-clip` instead of `overflow-hidden` because `overflow-hidden` on a parent wrapper breaks `position: sticky` on the top `Navbar`.
+
+**Q24: Why did you switch from hundreds of SVG `<circle>` elements to an HTML5 `<canvas>` reading Framer Motion's `scrollY.get()` for the dense starfield?**  
+**Answer:** Rendering 900–1,350 individual SVG or DOM elements with individual animations adds layout and paint cost on mobile browsers. Drawing them onto a single HiDPI-scaled `<canvas>` inside `requestAnimationFrame`, while reading Framer Motion's `scrollY.get()` `MotionValue` and wrapping coordinates with modulo arithmetic (`wrapCoord`), achieves silky 60 FPS multi-layer parallax across any page height with zero React re-renders during scrolling.
+
+**Q25: Why does `Hero.jsx` place a soft amber radial gradient behind your transparent cutout portrait on a `#050608` black starfield?**  
+**Answer:** Because my blazer is dark navy/black, placing it directly over a `#050608` space backdrop without rim separation would cause the shoulders to blend into the dark sky. A soft `#D6A36A` radial gradient creates subtle rim separation and depth while keeping the transparent cutout natural.
+
+**Q26: How does an infinite CSS marquee loop seamlessly without jumping, and how do you keep it accessible for screen readers and reduced motion?**  
+**Answer:** I place two identical half-tracks side by side inside a `w-max` flex container and animate `transform: translate3d(-50%, 0, 0)`. Because `-50%` shifts the container by the exact width of one half-track, the moment the animation resets to `0%` the second half-track sits in the exact same pixel position, making the loop seamless. For accessibility, the duplicate half has `aria-hidden="true"` so screen readers read each skill once, hover pauses the animation (`animation-play-state: paused`), and `useReducedMotion()` falls back to a static wrapped list.
+
+**Q27: How does `<AnimatePresence>` work with `isExpanded` inside `ProjectCard.jsx`, and why did you add `overflow-hidden` during the height animation?**  
+**Answer:** Normally React removes conditional JSX immediately when state becomes `false`, leaving no time for an exit animation. Wrapping `{isExpanded && (<motion.div ... />)}` inside `<AnimatePresence initial={false}>` tells Framer Motion to run the `exit` animation (`height: 0`, `opacity: 0`) before unmounting the node, while `overflow-hidden` clips inner text cleanly as the height smoothly collapses.
+
+**Q28: How does Tailwind's `motion-safe:animate-pulse` utility in `Footer.jsx` improve accessibility?**  
+**Answer:** Prefixing `animate-pulse` with `motion-safe:` wraps the animation inside `@media (prefers-reduced-motion: no-preference)`. If a visitor enables "Reduce motion" in their OS, the browser skips the pulse automatically without needing extra JavaScript.

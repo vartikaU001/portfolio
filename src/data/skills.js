@@ -1,30 +1,39 @@
-// Technical skills organized strictly by category from the resume.
-// Compact structure designed for visual skill chips without fake ratings.
+// Verified technical skills from resume — structured for the 2-row marquee
+// and the Java-first Core Stack layout (zero fake ratings or percentages).
 
-export const SKILL_CATEGORIES = [
-  {
-    id: 'languages',
-    title: 'Programming Languages',
-    items: ['Java', 'JavaScript'],
+export const MARQUEE_ROW_ONE = [
+  'Java',
+  'Spring Boot',
+  'REST APIs',
+  'MySQL',
+  'React.js',
+  'JavaScript',
+];
+
+export const MARQUEE_ROW_TWO = [
+  'HTML',
+  'CSS',
+  'Git',
+  'GitHub',
+  'Postman',
+];
+
+export const CORE_STACK = {
+  primaryLanguage: {
+    name: 'Java',
+    tag: 'Core Language',
+    focus: 'Object-oriented architecture, backend services, and Spring Boot APIs',
   },
-  {
-    id: 'frontend',
-    title: 'Frontend Development',
-    items: ['HTML', 'CSS', 'React.js'],
+  backendAndData: {
+    title: 'Backend & Data',
+    items: ['Spring Boot', 'REST APIs', 'MySQL'],
   },
-  {
-    id: 'backend',
-    title: 'Backend Development',
-    items: ['Spring Boot', 'REST APIs'],
+  frontend: {
+    title: 'Frontend Engineering',
+    items: ['React.js', 'JavaScript', 'HTML', 'CSS'],
   },
-  {
-    id: 'databases',
-    title: 'Databases',
-    items: ['MySQL'],
-  },
-  {
-    id: 'tools',
-    title: 'Tools & Technologies',
+  tooling: {
+    title: 'Workflow & API Tooling',
     items: ['Git', 'GitHub', 'Postman'],
   },
-];
+};

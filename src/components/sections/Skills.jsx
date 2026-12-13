@@ -1,93 +1,107 @@
-import { Code2, Database, Layout, Server, Wrench } from 'lucide-react';
 import Reveal from '../common/Reveal.jsx';
 import SectionHeader from '../common/SectionHeader.jsx';
-import { SKILL_CATEGORIES } from '../../data/skills.js';
+import TechMarquee, { TechIcon } from './TechMarquee.jsx';
+import {
+  CORE_STACK,
+  MARQUEE_ROW_ONE,
+  MARQUEE_ROW_TWO,
+} from '../../data/skills.js';
 
-const CATEGORY_ICONS = {
-  languages: Code2,
-  frontend: Layout,
-  backend: Server,
-  databases: Database,
-  tools: Wrench,
-};
-
-// Minimalist monochrome/accent geometric badges for each technology
-function TechIcon({ name }) {
-  const key = name.toLowerCase();
-
-  if (key.includes('react')) {
-    return (
-      <svg className="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="2" fill="currentColor" />
-        <ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="currentColor" strokeWidth="1.4" />
-        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" stroke="currentColor" strokeWidth="1.4" />
-        <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" stroke="currentColor" strokeWidth="1.4" />
-      </svg>
-    );
-  }
-
-  if (key.includes('mysql') || key.includes('database')) {
-    return <Database className="h-3.5 w-3.5 text-accent" aria-hidden="true" />;
-  }
-
-  if (key.includes('spring') || key.includes('rest')) {
-    return <Server className="h-3.5 w-3.5 text-accent" aria-hidden="true" />;
-  }
-
-  if (key.includes('git') || key.includes('postman')) {
-    return <Wrench className="h-3.5 w-3.5 text-accent" aria-hidden="true" />;
-  }
-
-  return <Code2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />;
+function StackGroup({ title, items }) {
+  return (
+    <div className="rounded-xl border border-line bg-surface/75 p-5 transition-colors hover:border-accent/40">
+      <h3 className="font-mono text-xs uppercase tracking-widest text-muted">
+        {title}
+      </h3>
+      <ul className="mt-4 flex flex-wrap gap-2.5">
+        {items.map((skill) => (
+          <li
+            key={skill}
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-card/90 px-3 py-2 font-mono text-xs text-ink transition-colors hover:border-accent/50"
+          >
+            <TechIcon name={skill} className="h-3.5 w-3.5 text-accent" />
+            <span>{skill}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 export default function Skills() {
+  const { primaryLanguage, backendAndData, frontend, tooling } = CORE_STACK;
+
   return (
-    <section id="skills" className="relative border-b border-line py-20">
+    <section id="skills" className="relative border-b border-line/70 py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
             number="02"
             eyebrow="Technical Skills"
-            title="Core stack & tools"
+            title="Core stack & developer toolkit"
           />
         </Reveal>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_CATEGORIES.map((category, index) => {
-            const CategoryIcon = CATEGORY_ICONS[category.id] || Code2;
-            return (
-              <Reveal key={category.id} delay={index * 0.05}>
-                <div className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface/80 p-6 transition-colors hover:border-accent/45">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-card text-accent">
-                        <CategoryIcon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <h3 className="text-base font-semibold text-ink">
-                        {category.title}
-                      </h3>
-                    </div>
-                    <span className="font-mono text-xs text-muted">
-                      0{index + 1}
-                    </span>
-                  </div>
+        {/* Seamless Two-Row Opposite-Direction Technology Marquee */}
+        <Reveal delay={0.05}>
+          <div className="mb-10 rounded-2xl border border-line bg-surface/40 p-4 backdrop-blur-sm sm:p-5">
+            <TechMarquee rowOne={MARQUEE_ROW_ONE} rowTwo={MARQUEE_ROW_TWO} />
+          </div>
+        </Reveal>
 
-                  <ul className="mt-5 flex flex-wrap gap-2.5">
-                    {category.items.map((skill) => (
-                      <li
-                        key={skill}
-                        className="inline-flex items-center gap-2 rounded-lg border border-line bg-card px-3 py-2 font-mono text-xs text-ink transition-colors hover:border-accent/50"
-                      >
-                        <TechIcon name={skill} />
-                        <span>{skill}</span>
-                      </li>
-                    ))}
-                  </ul>
+        {/* Compact Java-First Stack Hierarchy (strongest technologies first, zero % bars) */}
+        <div className="grid gap-5 lg:grid-cols-12">
+          {/* Core Language Spotlight: Java */}
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-accent/50 bg-surface/85 p-6 shadow-[0_0_32px_rgba(214,163,106,0.06)]">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    {primaryLanguage.tag}
+                  </span>
+                  <span className="font-mono text-xs text-muted">01 / Primary</span>
                 </div>
-              </Reveal>
-            );
-          })}
+
+                <div className="mt-5 flex items-center gap-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-accent/45 bg-card text-accent">
+                    <TechIcon name={primaryLanguage.name} className="h-6 w-6 text-accent" />
+                  </span>
+                  <div>
+                    <h3 className="text-2xl font-bold text-ink">
+                      {primaryLanguage.name}
+                    </h3>
+                    <p className="mt-0.5 text-sm text-muted">
+                      {primaryLanguage.focus}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 border-t border-line pt-4">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
+                  {backendAndData.title}
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {backendAndData.items.map((item) => (
+                    <li
+                      key={item}
+                      className="inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-card px-3 py-1.5 font-mono text-xs text-ink"
+                    >
+                      <TechIcon name={item} className="h-3.5 w-3.5 text-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Frontend & Workflow Tooling */}
+          <Reveal delay={0.12} className="grid gap-5 lg:col-span-7">
+            <StackGroup title={frontend.title} items={frontend.items} />
+            <StackGroup title={tooling.title} items={tooling.items} />
+          </Reveal>
         </div>
       </div>
     </section>
