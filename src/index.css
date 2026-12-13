@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/*
+  Design Tokens ("The Developer's Universe")
+  Tailwind v4 @theme registers these variables as utility classes:
+  bg-canvas, bg-surface, bg-card, text-accent, text-ink, text-muted, border-line
+*/
+@theme {
+  --color-canvas: #151719;
+  --color-surface: #222629;
+  --color-card: #292d30;
+  --color-accent: #d6a36a;
+  --color-ink: #f0eee9;
+  --color-muted: #92969a;
+  --color-line: #32373b;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle architectural coordinate grid */
+.workspace-grid {
+  background-image:
+    linear-gradient(to right, rgba(240, 238, 233, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 238, 233, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Restrained space keyframes */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -16px, 0);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.star-twinkle {
+  animation: twinkle var(--twinkle-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.particle-drift {
+  animation: drift var(--drift-duration, 28s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+.orbit-spin {
+  animation: orbitSpin 36s linear infinite;
+}
+
+.orbit-spin-reverse {
+  animation: orbitSpin 54s linear infinite reverse;
+}
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .star-twinkle,
+  .particle-drift,
+  .orbit-spin,
+  .orbit-spin-reverse {
+    animation: none !important;
+  }
+}
