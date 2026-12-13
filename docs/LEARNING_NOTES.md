@@ -207,3 +207,10 @@ Open `src/components/sections/Contact.jsx` and trace what happens line-by-line w
 ### What We Changed
 - Streamlined `Skills.jsx` and `skills.js` to render solely the floating 2-row opposite-direction `TechMarquee`, removing redundant cards, taxonomy lists, and extra flow panels.
 - Kept all 11 technologies cleanly divided between Row 1 and Row 2, with subtle `#D6A36A` visual distinction on **Java**.
+
+---
+
+## Recruiter Redesign — Stage 4: Project Showcase Redesign
+
+### What We Built
+- Upgraded `projects.js` and `ProjectCard.jsx` into compact product showcases with `React Frontend → Spring Boot Backend → MySQL Database` + Sales/Support routing schematic for SupportFlow and `Long URL → Backend Processing → Short URL → Redirection` for Linkify, plus icon-paired tech badges and expandable implementation details.

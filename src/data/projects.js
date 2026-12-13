@@ -1,4 +1,4 @@
-// Featured full-stack projects with verified details and illustrative architecture diagrams.
+// Featured full-stack projects with verified details and illustrative diagrams.
 // Only verified live/repo URLs are included; missing links remain null.
 
 export const PROJECTS = [
@@ -7,28 +7,40 @@ export const PROJECTS = [
     index: '01',
     name: 'SupportFlow',
     subtitle: 'Full-Stack Support Workflow Platform',
-    diagramLabel: 'Illustrative Architecture',
+    diagramTitle: 'Illustrative Architecture & Workload Routing',
     summary:
-      'Routes customer requests between Sales and Support teams with role-based JWT access, workload limits, and live WebSocket updates.',
+      'Manages and distributes customer requests between Sales and Support teams with JWT role-based access, active workload limits, and WebSocket updates.',
     problem:
-      'Teams handling customer requests between Sales and Support need structured routing so requests are assigned fairly without overloading active support engineers.',
-    technologies: ['React.js', 'Spring Boot', 'MySQL', 'REST APIs', 'WebSocket', 'JWT'],
-    diagramSteps: [
+      'Teams handling customer requests between Sales and Support need structured routing so tickets are assigned fairly without exceeding active engineer workload limits.',
+    technologies: [
+      'Java',
+      'Spring Boot',
+      'React.js',
+      'MySQL',
+      'REST APIs',
+      'WebSocket',
+      'JWT',
+    ],
+    architectureNodes: [
       {
         title: 'React Frontend',
-        sub: 'Role Dashboards & WebSocket',
-        detail: 'Role-specific Sales & Support dashboards consume REST APIs and receive real-time WebSocket updates.',
+        detail: 'Role-specific Sales & Support dashboards consuming REST APIs and WebSocket updates.',
       },
       {
-        title: 'Spring Boot APIs',
-        sub: 'JWT Auth + Workload Rules',
-        detail: 'Spring Boot enforces JWT role-based access control and validates active workload limits before auto-assigning requests.',
+        title: 'Spring Boot Backend',
+        detail: 'Validates JWT roles and active engineer workload limits before assigning incoming tickets.',
       },
       {
         title: 'MySQL Database',
-        sub: 'Requests & Workloads',
-        detail: 'Persists user roles, request states, assignment history, and active engineer workload counts.',
+        detail: 'Persists user roles, customer request states, and assignment records.',
       },
+    ],
+    workloadFlow: ['Sales / Support Request', 'Workload Limit Check', 'Balanced Assignment'],
+    highlights: [
+      'Customer request management across Sales and Support teams',
+      'JWT authentication & role-based access control',
+      'Workload-based assignment with active limit validation',
+      'Real-time updates via WebSocket & REST APIs',
     ],
     features: [
       'Customer request management and structured distribution between Sales and Support teams.',
@@ -44,38 +56,45 @@ export const PROJECTS = [
     id: 'linkify',
     index: '02',
     name: 'Linkify',
-    subtitle: 'URL Shortening & Analytics Platform',
-    diagramLabel: 'Illustrative Workflow',
+    subtitle: 'URL Shortening Service',
+    diagramTitle: 'Illustrative Shortening & Redirection Workflow',
     summary:
-      'Full-stack URL shortener with Spring Security JWT auth, fast redirection, and a Chart.js dashboard for link analytics.',
+      'Full-stack URL shortening application with Spring Security JWT authentication, fast short-link redirection, and Chart.js click analytics.',
     problem:
       'Sharing long URLs is cumbersome without centralized link management, authenticated ownership, reliable redirection, and click performance tracking.',
     technologies: [
-      'React.js',
+      'Java',
       'Spring Boot',
       'MySQL',
       'Spring Security',
-      'Spring Data JPA',
       'JWT',
-      'Axios',
+      'React.js',
       'Chart.js',
     ],
-    diagramSteps: [
+    architectureNodes: [
       {
-        title: 'React + Axios',
-        sub: 'Dashboard & Chart.js',
-        detail: 'Responsive React UI uses Axios to create/manage links and Chart.js to visualize link performance analytics.',
+        title: 'Long URL',
+        detail: 'Authenticated React dashboard submits target URLs via Axios with JWT credentials.',
       },
       {
-        title: 'Spring Security',
-        sub: 'JWT + Short-Code API',
-        detail: 'JWT authentication protects link management endpoints while controllers handle short-code creation and HTTP redirection.',
+        title: 'Backend Processing',
+        detail: 'Spring Security & Spring Data JPA validate access, generate short codes, and persist mappings.',
       },
       {
-        title: 'MySQL + JPA',
-        sub: 'Links & Click Tracking',
-        detail: 'Spring Data JPA persists user accounts, shortened URL mappings, and click-tracking analytics in MySQL.',
+        title: 'Short URL',
+        detail: 'Compact shortened link stored per user in MySQL and surfaced in the analytics dashboard.',
       },
+      {
+        title: 'Redirection',
+        detail: 'Resolves incoming short links to destination URLs while recording click analytics for Chart.js.',
+      },
+    ],
+    workloadFlow: null,
+    highlights: [
+      'Secure URL creation, management & short-link redirection',
+      'Spring Security & JWT-authenticated user access',
+      'Click tracking & analytics visualization with Chart.js',
+      'Responsive React dashboard powered by Spring Data JPA & MySQL',
     ],
     features: [
       'Secure URL creation, management, redirection, and click tracking.',

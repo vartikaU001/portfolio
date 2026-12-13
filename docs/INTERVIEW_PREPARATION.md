@@ -149,3 +149,6 @@
 
 **Q32: Why did you keep `Skills.jsx` focused purely on `TechMarquee` rather than duplicating the same technologies in cards below it?**  
 **Answer:** Separating `MARQUEE_ROW_ONE` and `MARQUEE_ROW_TWO` into distinct technology sets avoids visual clutter and repetition, highlights `Java` cleanly with subtle accent emphasis, and pairs well with `JavaWorkspace.jsx` and `Projects` where those technologies are already shown in context.
+
+**Q33: How did you share technology icons between `TechMarquee.jsx` and `ProjectCard.jsx` without duplicating code?**  
+**Answer:** `TechIcon` is exported as a named component from `TechMarquee.jsx` and imported inside `ProjectCard.jsx`. Mapping each project's `technologies` array with `<TechIcon name={tech} />` keeps one single icon registry for the whole app.

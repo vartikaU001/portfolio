@@ -1,11 +1,15 @@
 import { useReducedMotion } from 'framer-motion';
 import {
   ArrowLeftRight,
+  BarChart3,
   Database,
   GitBranch,
   Github,
+  KeyRound,
   Leaf,
+  Radio,
   Send,
+  ShieldCheck,
 } from 'lucide-react';
 
 // Recognizable technology SVG emblems for the floating marquee
@@ -89,8 +93,24 @@ export function TechIcon({ name, className = 'h-5 w-5 text-accent' }) {
     );
   }
 
+  if (key.includes('spring security')) {
+    return <ShieldCheck className={className} aria-hidden="true" />;
+  }
+
   if (key.includes('spring')) {
     return <Leaf className={className} aria-hidden="true" />;
+  }
+
+  if (key === 'jwt') {
+    return <KeyRound className={className} aria-hidden="true" />;
+  }
+
+  if (key.includes('websocket')) {
+    return <Radio className={className} aria-hidden="true" />;
+  }
+
+  if (key.includes('chart')) {
+    return <BarChart3 className={className} aria-hidden="true" />;
   }
 
   if (key.includes('rest')) {

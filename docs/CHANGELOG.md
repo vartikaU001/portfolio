@@ -119,3 +119,9 @@
 - Simplified `src/data/skills.js` and `src/components/sections/Skills.jsx` to showcase a minimal floating 2-row opposite-direction `TechMarquee` without extra flow panels, cards, or taxonomy lists.
 - Refined `src/components/sections/TechMarquee.jsx` pill sizing (`px-5 py-3`), icon sizing (`h-5 w-5`), hover lift, and subtle `Java` highlight.
 - Synced `docs/` files.
+
+## [Recruiter Redesign — Stage 4] — 2026-12-13
+### Changed
+- Updated `src/data/projects.js` and `src/components/sections/ProjectCard.jsx` into compact recruiter showcases with illustrative architecture/workflow diagrams (`React Frontend -> Spring Boot Backend -> MySQL Database` + workload routing for SupportFlow; `Long URL -> Backend Processing -> Short URL -> Redirection` for Linkify), icon-paired tech badges, and expandable implementation details.
+- Extended `TechIcon` in `src/components/sections/TechMarquee.jsx` for `JWT`, `WebSocket`, `Spring Security`, and `Chart.js`.
+- Synced `docs/` files for Stage 4.

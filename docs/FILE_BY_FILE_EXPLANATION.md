@@ -360,3 +360,10 @@
 - **`src/data/skills.js`:** Exports two non-overlapping arrays (`MARQUEE_ROW_ONE` with 6 core backend/JS technologies and `MARQUEE_ROW_TWO` with 5 frontend/tooling technologies) covering all 11 verified tools without cross-row duplication.
 - **`src/components/sections/TechMarquee.jsx`:** Renders compact, floating pill chips directly over the space starfield with recognizable `TechIcon` emblems (`h-5 w-5`), subtle `#D6A36A` emphasis on `Java`, hover elevation, pause-on-hover, seamless `-50%` opposite-direction loops, and `useReducedMotion()` static fallback.
 - **`src/components/sections/Skills.jsx`:** Cleanly composes `SectionHeader` (`02`) and `<TechMarquee />`.
+
+---
+
+## Recruiter Redesign — Stage 4: Compact Product Showcase (`ProjectCard.jsx` & `projects.js`)
+- **`src/data/projects.js`:** Added explicit `Java` tech entries to both SupportFlow and Linkify, structured SupportFlow's `architectureNodes` as `React Frontend → Spring Boot Backend → MySQL Database` plus `workloadFlow` (`Sales / Support Request → Workload Limit Check → Balanced Assignment`), and Linkify's `architectureNodes` as `Long URL → Backend Processing → Short URL → Redirection`.
+- **`src/components/sections/TechMarquee.jsx`:** Extended `TechIcon` with Lucide emblems for `Spring Security`, `JWT`, `WebSocket`, and `Chart.js` so project cards reuse the exact same icon system without duplication.
+- **`src/components/sections/ProjectCard.jsx`:** Compact 2-column cards featuring `ProjectDiagram` (clearly badged `Illustrative`), 4 scannable highlights, icon-paired tech badges, Linkify's verified Live Demo link, and `<AnimatePresence>` expandable implementation details.
