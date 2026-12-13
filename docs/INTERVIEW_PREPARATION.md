@@ -146,3 +146,6 @@
 
 **Q31: Why did you use a semantic `<dl>` (description list) with `<dt>` and `<dd>` for the 5 skill categories in `Skills.jsx`?**  
 **Answer:** Each skill group pairs a category term (`Programming Languages`, `Backend Development`, etc.) with its list of technologies. Using semantic `<dl>`, `<dt>`, and `<dd>` conveys that key-value relationship clearly to assistive technologies while keeping the visual styling clean with `divide-y divide-line`.
+
+**Q32: Why did you keep `Skills.jsx` focused purely on `TechMarquee` rather than duplicating the same technologies in cards below it?**  
+**Answer:** Separating `MARQUEE_ROW_ONE` and `MARQUEE_ROW_TWO` into distinct technology sets avoids visual clutter and repetition, highlights `Java` cleanly with subtle accent emphasis, and pairs well with `JavaWorkspace.jsx` and `Projects` where those technologies are already shown in context.

@@ -1,7 +1,6 @@
 import { useReducedMotion } from 'framer-motion';
 import {
   ArrowLeftRight,
-  Code2,
   Database,
   GitBranch,
   Github,
@@ -9,8 +8,8 @@ import {
   Send,
 } from 'lucide-react';
 
-// Recognizable technology SVG emblems shared across the marquee, stack flow, and taxonomy
-export function TechIcon({ name, className = 'h-4 w-4 text-accent' }) {
+// Recognizable technology SVG emblems for the floating marquee
+export function TechIcon({ name, className = 'h-5 w-5 text-accent' }) {
   const key = name.toLowerCase();
 
   if (key === 'java') {
@@ -150,11 +149,7 @@ export function TechIcon({ name, className = 'h-4 w-4 text-accent' }) {
     return <Github className={className} aria-hidden="true" />;
   }
 
-  if (key === 'postman') {
-    return <Send className={className} aria-hidden="true" />;
-  }
-
-  return <Code2 className={className} aria-hidden="true" />;
+  return <Send className={className} aria-hidden="true" />;
 }
 
 function MarqueeChip({ label }) {
@@ -162,32 +157,33 @@ function MarqueeChip({ label }) {
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2 font-mono text-xs tracking-wide transition-colors ${
+      className={`inline-flex shrink-0 items-center gap-3 rounded-full border px-5 py-3 font-mono text-sm tracking-wide backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 ${
         isJava
-          ? 'border-accent/65 bg-accent/15 text-ink shadow-[0_0_16px_rgba(214,163,106,0.12)]'
-          : 'border-line bg-surface/85 text-ink/90 hover:border-accent/45'
+          ? 'border-accent/70 bg-accent/15 text-ink shadow-[0_0_24px_rgba(214,163,106,0.14)] hover:border-accent'
+          : 'border-line/90 bg-surface/75 text-ink/90 hover:border-accent/50 hover:bg-card/90'
       }`}
     >
-      <TechIcon name={label} className="h-4 w-4 text-accent" />
+      <TechIcon name={label} className="h-5 w-5 text-accent" />
       <span className={isJava ? 'font-semibold text-accent' : ''}>{label}</span>
     </span>
   );
 }
 
 function MarqueeRow({ items, direction = 'left' }) {
+  // Repeat each row twice per half so wide monitors stay seamlessly filled during -50% shift
   const halfTrack = [...items, ...items];
   const trackClass =
     direction === 'left' ? 'marquee-track-left' : 'marquee-track-right';
 
   return (
-    <div className="marquee-row relative overflow-hidden py-1.5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-      <div className={`flex w-max gap-3.5 ${trackClass}`}>
-        <div className="flex shrink-0 items-center gap-3.5">
+    <div className="marquee-row relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      <div className={`flex w-max gap-4 ${trackClass}`}>
+        <div className="flex shrink-0 items-center gap-4">
           {halfTrack.map((item, idx) => (
             <MarqueeChip key={`a-${item}-${idx}`} label={item} />
           ))}
         </div>
-        <div className="flex shrink-0 items-center gap-3.5" aria-hidden="true">
+        <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
           {halfTrack.map((item, idx) => (
             <MarqueeChip key={`b-${item}-${idx}`} label={item} />
           ))}
@@ -214,7 +210,7 @@ export default function TechMarquee({ rowOne, rowTwo }) {
   }
 
   return (
-    <div className="space-y-3" aria-label="Technology ticker">
+    <div className="space-y-4" aria-label="Technology stack marquee">
       <MarqueeRow items={rowOne} direction="left" />
       <MarqueeRow items={rowTwo} direction="right" />
     </div>

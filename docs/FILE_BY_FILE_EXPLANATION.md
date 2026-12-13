@@ -352,3 +352,11 @@
 - **Recognizable Icons (`TechIcon`):** Added crisp custom SVG marks for **Java**, **JavaScript (`JS`)**, **HTML**, **CSS**, and **React.js**, paired with Lucide icons for **Spring Boot**, **REST APIs**, **MySQL**, **Git**, **GitHub**, and **Postman**.
 - **2-Row Marquee:** Seamless opposite-direction horizontal ticker with hover-pause and `prefers-reduced-motion` static fallback.
 - **Java-First Stack Flow (`BACKEND_PIPELINE` + `FRONTEND_PAIR`):** Visually connects `Java → Spring Boot → REST APIs → MySQL` with responsive directional arrows (`ArrowRight` on desktop, `ArrowDown` on mobile) alongside `React.js + JavaScript`, plus a hairline-divided `<dl>` taxonomy covering all 5 required categories with zero fake percentages.
+
+---
+
+## Stage 3 Simplification — Floating 2-Row Technology Marquee (`Skills.jsx`, `TechMarquee.jsx`, `skills.js`)
+- Removed the backend architecture flow, frontend interface panel, relationship diagrams, and 5-row `<dl>` taxonomy so the floating technology logos and names stand cleanly on their own.
+- **`src/data/skills.js`:** Exports two non-overlapping arrays (`MARQUEE_ROW_ONE` with 6 core backend/JS technologies and `MARQUEE_ROW_TWO` with 5 frontend/tooling technologies) covering all 11 verified tools without cross-row duplication.
+- **`src/components/sections/TechMarquee.jsx`:** Renders compact, floating pill chips directly over the space starfield with recognizable `TechIcon` emblems (`h-5 w-5`), subtle `#D6A36A` emphasis on `Java`, hover elevation, pause-on-hover, seamless `-50%` opposite-direction loops, and `useReducedMotion()` static fallback.
+- **`src/components/sections/Skills.jsx`:** Cleanly composes `SectionHeader` (`02`) and `<TechMarquee />`.

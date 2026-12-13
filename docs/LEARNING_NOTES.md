@@ -199,3 +199,11 @@ Open `src/components/sections/Contact.jsx` and trace what happens line-by-line w
 - Balanced `JavaWorkspace.jsx` (active-line highlight on Line 4, explicit static preview disclaimer, compact 2-tile summary eliminating bottom dead space).
 - Expanded `TechIcon` with recognizable `JS`, `HTML`, and `CSS` SVGs alongside `Java` and `React.js`.
 - Built the `Java → Spring Boot → REST APIs → MySQL` backend flow, `React.js + JavaScript` frontend stack, and 5-category `<dl>` taxonomy below the 2-row marquee in `Skills.jsx`.
+
+---
+
+## Stage 3 Simplification — Floating Technology Logo Marquee
+
+### What We Changed
+- Streamlined `Skills.jsx` and `skills.js` to render solely the floating 2-row opposite-direction `TechMarquee`, removing redundant cards, taxonomy lists, and extra flow panels.
+- Kept all 11 technologies cleanly divided between Row 1 and Row 2, with subtle `#D6A36A` visual distinction on **Java**.

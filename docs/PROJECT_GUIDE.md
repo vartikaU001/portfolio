@@ -63,7 +63,7 @@ vartika-portfolio/
 │   │       ├── JavaWorkspace.jsx        # 00 — Signature VartikaUpadhyay.java IDE & Console Output
 │   │       ├── ProjectCard.jsx          # Reusable card with Features / Architecture Flow tabs
 │   │       ├── Projects.jsx             # 04 — SupportFlow & Linkify (with live demo link)
-│   │       ├── Skills.jsx               # 02 — Java-first Core Stack & Technology Marquee
+│   │       ├── Skills.jsx               # 02 — Minimal floating technology marquee showcase
 │   │       └── TechMarquee.jsx          # Seamless 2-row opposite-direction tech ticker
 │   ├── data/
 │   │   ├── education.js                 # Education & co-curricular achievements data

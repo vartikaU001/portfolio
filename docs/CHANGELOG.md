@@ -113,3 +113,9 @@
 - Enhanced `src/components/sections/TechMarquee.jsx` icons (`JS`, `HTML`, `CSS`, `Java`, `React.js`).
 - Redesigned `src/data/skills.js` and `src/components/sections/Skills.jsx` with `Java -> Spring Boot -> REST APIs -> MySQL` backend flow, `React.js + JavaScript` frontend panel, and semantic `<dl>` 5-category taxonomy.
 - Synced `docs/` files for Stage 3.
+
+## [Recruiter Redesign — Stage 3 Simplification] — 2026-12-13
+### Changed
+- Simplified `src/data/skills.js` and `src/components/sections/Skills.jsx` to showcase a minimal floating 2-row opposite-direction `TechMarquee` without extra flow panels, cards, or taxonomy lists.
+- Refined `src/components/sections/TechMarquee.jsx` pill sizing (`px-5 py-3`), icon sizing (`h-5 w-5`), hover lift, and subtle `Java` highlight.
+- Synced `docs/` files.
