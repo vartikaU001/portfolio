@@ -4,6 +4,30 @@ import { NAV_LINKS, PROFILE } from '../../data/profile.js';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('#home');
+
+  // Track which portfolio section is currently in view to highlight the active nav link
+  useEffect(() => {
+    const sections = NAV_LINKS.map((link) =>
+      document.getElementById(link.href.slice(1))
+    ).filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   // Close the mobile navigation drawer when the user presses Escape
   useEffect(() => {
@@ -19,7 +43,8 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMenuOpen]);
 
-  function handleNavClick() {
+  function handleNavClick(href) {
+    setActiveSection(href);
     setIsMenuOpen(false);
   }
 
@@ -29,6 +54,7 @@ export default function Navbar() {
         {/* Brand monogram + name */}
         <a
           href="#home"
+          onClick={() => handleNavClick('#home')}
           className="flex items-center gap-3 text-ink transition-colors hover:text-accent"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent/40 bg-surface font-mono text-xs font-semibold tracking-wider text-accent">
@@ -41,15 +67,22 @@ export default function Navbar() {
 
         {/* Desktop navigation links */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-ink"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => handleNavClick(link.href)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`text-sm font-medium transition-colors ${
+                  isActive ? 'text-accent' : 'text-muted hover:text-ink'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Desktop Resume CTA + Mobile Menu Toggle */}
@@ -88,24 +121,32 @@ export default function Navbar() {
           className="border-t border-line bg-surface px-4 py-4 md:hidden"
         >
           <ul className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={handleNavClick}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-card hover:text-ink"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => handleNavClick(link.href)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-card text-accent'
+                        : 'text-muted hover:bg-card hover:text-ink'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mt-4 border-t border-line pt-4">
             <a
               href={PROFILE.resumeUrl}
               download={PROFILE.resumeFilename}
-              onClick={handleNavClick}
+              onClick={() => setIsMenuOpen(false)}
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-canvas transition-opacity hover:opacity-90"
             >
               <Download className="h-4 w-4" aria-hidden="true" />

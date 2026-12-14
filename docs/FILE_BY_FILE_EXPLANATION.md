@@ -313,3 +313,12 @@
 
 ### `src/components/layout/Footer.jsx`
 - **Purpose:** Compact footer featuring a subtle `motion-safe:animate-pulse` accent indicator, your name and `"Aspiring Software Developer"` title, quick navigation links, verified icon buttons, a back-to-top anchor, and `© 2026 Vartika Upadhyay. All rights reserved.`
+
+---
+
+## Final Polish Pass (Restored Design Refinements)
+- **`SpaceBackdrop.jsx`:** Reduced star density by ~65–70% (`140–420` subtle white & grey stars across 2 smooth scroll-reactive layers `0.16x` and `0.44x`, minimal glow halos) so content remains primary.
+- **`Skills.jsx`, `TechMarquee.jsx`, `skills.js`:** Preserved the clean 2-row marquee-only showcase (no extra flow/cards/bars) with recognizable `JS`, `HTML`, `CSS`, `Java`, and `React` SVGs, consistent icon alignment, and reduced-motion static fallback.
+- **`ProjectCard.jsx`:** Improved diagram sub-label and detail contrast (`text-ink/75`–`text-ink/90`), clarified `"Diagram · Select stage"` badge, added `TechIcon` emblems inside tech pills, and balanced card heights (`h-full`).
+- **`Experience.jsx` & `Education.jsx`:** Replaced hardcoded negative pixel offsets (`-left-[35px]`) with responsive CSS centering (`left-0 -translate-x-1/2`) by moving horizontal padding onto each item wrapper; added `shrink-0` on Experience date ranges.
+- **`Navbar.jsx` & `Contact.jsx`:** Added `IntersectionObserver` active-section highlighting (`activeSection` + `aria-current="location"`) in `Navbar.jsx` and visible keyboard focus rings (`focus-visible:ring-2 focus-visible:ring-accent/45`) on `Contact.jsx` form inputs.

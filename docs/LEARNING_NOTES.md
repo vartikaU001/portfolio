@@ -173,3 +173,14 @@ Open `src/components/sections/Contact.jsx` and trace what happens line-by-line w
 ### What We Built
 - Redesigned `Contact.jsx` around `"Let's build something together"` with prominent direct email action, Copy Email feedback, compact GitHub/LinkedIn links, and an optional collapsible `mailto:` form (`showForm` + `<AnimatePresence>`).
 - Polished `Footer.jsx` with `motion-safe:animate-pulse` status indicator, `"Aspiring Software Developer"`, navigation shortcuts, verified links, and copyright line.
+
+---
+
+## Final Polish Session — Restored Design Refinements
+
+### What We Refined
+- Reduced starfield density by ~65–70% into 2 subtle scroll-reactive layers in `SpaceBackdrop.jsx`.
+- Standardized `TechMarquee.jsx` & `Skills.jsx` to a marquee-only showcase with recognizable SVG/Lucide emblems.
+- Improved diagram contrast, badge icons, and balanced `h-full` alignment in `ProjectCard.jsx`.
+- Switched `Experience.jsx` and `Education.jsx` timeline dots to responsive CSS centering (`left-0 -translate-x-1/2`).
+- Added `IntersectionObserver` active-section state in `Navbar.jsx` and `focus-visible:ring-2` rings on `Contact.jsx` form inputs.

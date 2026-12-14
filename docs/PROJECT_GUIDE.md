@@ -49,29 +49,29 @@ vartika-portfolio/
 │   │   ├── common/
 │   │   │   ├── Reveal.jsx               # Reduced-motion-aware Framer Motion reveal wrapper
 │   │   │   ├── SectionHeader.jsx        # Reusable numbered section header (01–07)
-│   │   │   └── SpaceBackdrop.jsx        # Subtle starfield, drifting particles, & orbital backdrop
+│   │   │   └── SpaceBackdrop.jsx        # Subtle 2-layer scroll-reactive starfield canvas
 │   │   ├── layout/
 │   │   │   ├── Footer.jsx               # Minimal footer with nav & verified social links
-│   │   │   └── Navbar.jsx               # Sticky navbar + accessible mobile drawer
+│   │   │   └── Navbar.jsx               # Sticky navbar, active section highlight, mobile drawer
 │   │   └── sections/
-│   │       ├── About.jsx                # 01 — Narrative bio & engineering focus cards
+│   │       ├── About.jsx                # 01 — Narrative bio & visual highlight strips
 │   │       ├── Achievements.jsx         # 06 — Rotaract, Magazine, Multicon PPC Best Poster
 │   │       ├── Contact.jsx              # 07 — "Let's build something together" + optional mailto form
-│   │       ├── Education.jsx            # 05 — B.E. (9.61 CGPA), H.S.C., S.S.C.
-│   │       ├── Experience.jsx           # 03 — Timeline for 2Factor & Aloyt
-│   │       ├── Hero.jsx                 # Intro, portrait, View Projects / Resume / Contact CTAs
-│   │       ├── ProjectCard.jsx          # Reusable card with Features / Architecture Flow tabs
+│   │       ├── Education.jsx            # 05 — Vertical academic timeline (B.E., H.S.C., S.S.C.)
+│   │       ├── Experience.jsx           # 03 — Editorial timeline for 2Factor & Aloyt
+│   │       ├── Hero.jsx                 # Intro, transparent cutout portrait, CTAs
+│   │       ├── ProjectCard.jsx          # Interactive diagram, tech icons, expandable details
 │   │       ├── Projects.jsx             # 04 — SupportFlow & Linkify (with live demo link)
-│   │       ├── Skills.jsx               # 02 — Java-first Core Stack & Technology Marquee
-│   │       └── TechMarquee.jsx          # Seamless 2-row opposite-direction tech ticker
+│   │       ├── Skills.jsx               # 02 — Floating 2-row technology marquee showcase
+│   │       └── TechMarquee.jsx          # Seamless 2-row opposite-direction marquee + TechIcon
 │   ├── data/
 │   │   ├── education.js                 # Education & co-curricular achievements data
 │   │   ├── experience.js                # Work experience entries
 │   │   ├── profile.js                   # Profile details, bio, nav links, email/GitHub/LinkedIn
-│   │   ├── projects.js                  # SupportFlow & Linkify specs & architecture steps
-│   │   └── skills.js                    # 5 categorized technical skill groups
-│   ├── App.jsx                          # Root layout assembling Navbar, <main> sections, Footer
-│   ├── index.css                        # Tailwind v4 @theme tokens, base rules, .workspace-grid
+│   │   ├── projects.js                  # SupportFlow & Linkify specs & illustrative diagrams
+│   │   └── skills.js                    # Two non-overlapping marquee technology rows
+│   ├── App.jsx                          # Root layout assembling SpaceBackdrop, Navbar, <main>, Footer
+│   ├── index.css                        # Tailwind v4 @theme tokens & marquee/orbit keyframes
 │   └── main.jsx                         # React DOM root mount
 ├── .gitignore
 ├── index.html                           # SEO/Open Graph meta tags, Google Fonts, #root

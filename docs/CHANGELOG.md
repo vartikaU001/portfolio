@@ -93,3 +93,15 @@
 - Redesigned `src/components/sections/Contact.jsx` around `"Let's build something together"` with prominent email CTA, Copy Email button, compact GitHub/LinkedIn buttons, and collapsible optional `mailto:` form (`showForm` + `<AnimatePresence>`).
 - Polished `src/components/layout/Footer.jsx` with `motion-safe:animate-pulse` indicator, `Aspiring Software Developer` subtitle, quick nav shortcuts, and `© 2026 Vartika Upadhyay` line.
 - Synced all `docs/` files and verified clean `npm run build`.
+
+## [Final Polish on Restored Portfolio] — 2026-12-14
+### Added
+- Created independent pre-polish backup at `C:\Users\ASUS\Desktop\portfolio-backups\pre-final-polish` (leaving `pre-redesign` untouched).
+- Added `IntersectionObserver` active-section tracking in `src/components/layout/Navbar.jsx`.
+### Changed
+- `SpaceBackdrop.jsx`: Reduced visible stars by ~65–70% (`140–420` stars across 2 smooth scroll-reactive layers).
+- `skills.js`, `TechMarquee.jsx`, `Skills.jsx`: Preserved marquee-only layout with recognizable `JS`/`HTML`/`CSS`/`Java`/`React` SVG emblems and consistent spacing.
+- `ProjectCard.jsx`: Improved diagram text contrast, clarified `"Diagram · Select stage"` badge, added `TechIcon` tech pills, and unified `h-full` alignment.
+- `Experience.jsx` & `Education.jsx`: Replaced hardcoded negative offsets with responsive CSS centering (`left-0 -translate-x-1/2`) and added `shrink-0` to dates.
+- `Contact.jsx`: Added `focus-visible:ring-2 focus-visible:ring-accent/45` on form fields.
+- Synced `docs/` files.

@@ -133,3 +133,13 @@
 
 **Q28: How does Tailwind's `motion-safe:animate-pulse` utility in `Footer.jsx` improve accessibility?**  
 **Answer:** Prefixing `animate-pulse` with `motion-safe:` wraps the animation inside `@media (prefers-reduced-motion: no-preference)`. If a visitor enables "Reduce motion" in their OS, the browser skips the pulse automatically without needing extra JavaScript.
+
+---
+
+### Final Polish Q&A (CSS Centering & `IntersectionObserver`)
+
+**Q29: How did you center timeline dots of different sizes (`12px`, `14px`, `16px`) cleanly on the vertical border across mobile and desktop without hardcoded pixel offsets?**  
+**Answer:** By placing `border-l` on the outer timeline container without horizontal padding, and placing `relative pl-6 sm:pl-10` on each individual item wrapper instead. That anchors `left: 0` directly onto the border line at every breakpoint, so `left-0 -translate-x-1/2` shifts any dot left by exactly half its own width—keeping all dots centered automatically.
+
+**Q30: Why did you use `IntersectionObserver` in `Navbar.jsx` to track the active section instead of a scroll listener?**  
+**Answer:** `IntersectionObserver` lets the browser notify React asynchronously only when a section crosses the target viewport band (`rootMargin: '-35% 0px -55% 0px'`), avoiding continuous scroll event firing and manual `getBoundingClientRect()` calculations on every pixel scrolled.

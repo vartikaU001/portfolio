@@ -249,7 +249,7 @@ export default function Contact() {
                           onChange={handleChange}
                           placeholder="Alex Sharma"
                           aria-invalid={Boolean(errors.name)}
-                          className="w-full rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
+                          className="w-full rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/45"
                         />
                         {errors.name && (
                           <p className="mt-1.5 text-xs text-accent" role="alert">
@@ -273,7 +273,7 @@ export default function Contact() {
                           onChange={handleChange}
                           placeholder="alex@company.com"
                           aria-invalid={Boolean(errors.email)}
-                          className="w-full rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
+                          className="w-full rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/45"
                         />
                         {errors.email && (
                           <p className="mt-1.5 text-xs text-accent" role="alert">
@@ -297,7 +297,7 @@ export default function Contact() {
                         value={formData.subject}
                         onChange={handleChange}
                         placeholder="Software Developer Opportunity"
-                        className="w-full rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
+                        className="w-full rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/45"
                       />
                     </div>
 
@@ -316,7 +316,7 @@ export default function Contact() {
                         onChange={handleChange}
                         placeholder="Hi Vartika, I'd like to connect regarding..."
                         aria-invalid={Boolean(errors.message)}
-                        className="w-full resize-y rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none"
+                        className="w-full resize-y rounded-lg border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/45"
                       />
                       {errors.message && (
                         <p className="mt-1.5 text-xs text-accent" role="alert">
