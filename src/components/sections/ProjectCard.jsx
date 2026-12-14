@@ -11,16 +11,17 @@ import {
   Monitor,
   Server,
 } from 'lucide-react';
+import { TechIcon } from './TechMarquee.jsx';
 
 const NODE_ICONS = [Monitor, Server, Database];
 
-// Compact illustrative SVG/visual preview created from actual project architecture
+// Illustrative architecture/workflow diagram (clearly distinct from real app screenshots)
 function ProjectIllustration({ project, activeNode, onSelectNode }) {
   const isSupportFlow = project.id === 'supportflow';
 
   return (
-    <div className="mt-5 rounded-xl border border-line/90 bg-canvas/85 p-4">
-      <div className="mb-3 flex items-center justify-between gap-2">
+    <div className="mt-5 rounded-xl border border-line/90 bg-canvas/90 p-4">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-accent">
           {isSupportFlow ? (
             <GitMerge className="h-3.5 w-3.5" aria-hidden="true" />
@@ -29,13 +30,13 @@ function ProjectIllustration({ project, activeNode, onSelectNode }) {
           )}
           <span>{project.diagramLabel}</span>
         </span>
-        <span className="font-mono text-[10px] text-muted">
-          Click stage to inspect
+        <span className="rounded border border-line bg-surface/80 px-2 py-0.5 font-mono text-[10px] text-ink/75">
+          Diagram · Select stage
         </span>
       </div>
 
       {/* 3-Node Horizontal Pipeline */}
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2.5 sm:grid-cols-3">
         {project.diagramSteps.map((node, index) => {
           const Icon = NODE_ICONS[index] || Server;
           const isSelected = activeNode === index;
@@ -48,7 +49,7 @@ function ProjectIllustration({ project, activeNode, onSelectNode }) {
               className={`group/node relative flex flex-col rounded-lg border p-3 text-left transition-colors ${
                 isSelected
                   ? 'border-accent/65 bg-card text-ink'
-                  : 'border-line bg-surface/65 text-muted hover:border-line hover:text-ink'
+                  : 'border-line bg-surface/75 text-ink/80 hover:border-accent/40 hover:text-ink'
               }`}
             >
               <div className="flex items-center justify-between">
@@ -58,7 +59,7 @@ function ProjectIllustration({ project, activeNode, onSelectNode }) {
                 />
                 {index < project.diagramSteps.length - 1 && (
                   <ArrowRight
-                    className="hidden h-3.5 w-3.5 text-accent/60 sm:block"
+                    className="hidden h-3.5 w-3.5 text-accent/70 sm:block"
                     aria-hidden="true"
                   />
                 )}
@@ -66,7 +67,7 @@ function ProjectIllustration({ project, activeNode, onSelectNode }) {
               <span className="mt-2 font-mono text-xs font-semibold text-ink">
                 {node.title}
               </span>
-              <span className="mt-0.5 text-[11px] leading-snug text-muted">
+              <span className="mt-1 text-xs leading-snug text-ink/75">
                 {node.sub}
               </span>
             </button>
@@ -75,7 +76,7 @@ function ProjectIllustration({ project, activeNode, onSelectNode }) {
       </div>
 
       {/* Selected stage detail */}
-      <p className="mt-3 border-t border-line/80 pt-2.5 text-xs leading-relaxed text-ink/90">
+      <p className="mt-3 border-t border-line/80 pt-3 text-xs leading-relaxed text-ink/90 sm:text-[13px]">
         <span className="font-mono text-accent">
           0{activeNode + 1} · {project.diagramSteps[activeNode].title}:{' '}
         </span>
@@ -91,7 +92,7 @@ export default function ProjectCard({ project }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <article className="group flex w-full flex-col justify-between rounded-2xl border border-line bg-surface/80 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/55 sm:p-7">
+    <article className="group flex h-full w-full flex-col justify-between rounded-2xl border border-line bg-surface/80 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/55 hover:bg-surface/90 sm:p-7">
       <div>
         {/* Top Row: Index, Title, Verified Live Demo (Linkify only) */}
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -99,7 +100,7 @@ export default function ProjectCard({ project }) {
             <span className="font-mono text-xs uppercase tracking-widest text-accent">
               Project {project.index}
             </span>
-            <h3 className="mt-1 text-2xl font-semibold text-ink">{project.name}</h3>
+            <h3 className="mt-1.5 text-2xl font-semibold text-ink">{project.name}</h3>
             <p className="mt-0.5 text-sm text-muted">{project.subtitle}</p>
           </div>
 
@@ -117,7 +118,7 @@ export default function ProjectCard({ project }) {
         </div>
 
         {/* Compact Summary */}
-        <p className="mt-3.5 text-sm leading-relaxed text-ink/85">
+        <p className="mt-3.5 text-sm leading-relaxed text-ink/90">
           {project.summary}
         </p>
 
@@ -128,14 +129,15 @@ export default function ProjectCard({ project }) {
           onSelectNode={setActiveNode}
         />
 
-        {/* Technology Stack Badges */}
+        {/* Technology Stack Badges with recognizable icons */}
         <ul className="mt-5 flex flex-wrap gap-2">
           {project.technologies.map((tech) => (
             <li
               key={tech}
-              className="rounded-md border border-line bg-card/90 px-2.5 py-1 font-mono text-[11px] text-ink/90"
+              className="inline-flex items-center gap-1.5 rounded-md border border-line bg-card/90 px-2.5 py-1 font-mono text-xs text-ink/90"
             >
-              {tech}
+              <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0 text-accent" />
+              <span>{tech}</span>
             </li>
           ))}
         </ul>
@@ -170,8 +172,8 @@ export default function ProjectCard({ project }) {
               className="overflow-hidden"
             >
               <div className="mt-4 space-y-3 border-t border-line/60 pt-4">
-                <p className="text-xs leading-relaxed text-muted">
-                  <span className="font-mono uppercase tracking-wider text-ink">
+                <p className="text-xs leading-relaxed text-ink/85 sm:text-sm">
+                  <span className="font-mono uppercase tracking-wider text-accent">
                     Problem:{' '}
                   </span>
                   {project.problem}

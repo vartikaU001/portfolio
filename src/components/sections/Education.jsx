@@ -14,8 +14,8 @@ export default function Education() {
           />
         </Reveal>
 
-        {/* Clean Vertical Academic Timeline (no ordinary rectangular cards) */}
-        <ol className="relative ml-2 space-y-10 border-l border-line pl-7 sm:ml-4 sm:pl-10">
+        {/* Responsive CSS dot centering: left-0 + -translate-x-1/2 centers any dot size on the border-l rail */}
+        <ol className="relative ml-2 space-y-10 border-l border-line sm:ml-4">
           {EDUCATION.map((item, index) => {
             const titleText = item.field
               ? `B.E. ${item.field}`
@@ -30,11 +30,10 @@ export default function Education() {
 
             return (
               <Reveal key={item.id} delay={index * 0.06}>
-                <li className="relative">
-                  {/* Timeline node */}
+                <li className="relative pl-7 sm:pl-10">
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[35px] top-2 rounded-full border-2 border-[#050608] sm:-left-[47px] ${
+                    className={`absolute left-0 top-2 -translate-x-1/2 rounded-full border-2 border-[#050608] ${
                       item.highlight
                         ? 'h-4 w-4 bg-accent ring-4 ring-accent/20'
                         : 'h-3 w-3 bg-card ring-2 ring-line'
