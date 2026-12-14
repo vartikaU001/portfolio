@@ -104,4 +104,5 @@
 - `ProjectCard.jsx`: Improved diagram text contrast, clarified `"Diagram · Select stage"` badge, added `TechIcon` tech pills, and unified `h-full` alignment.
 - `Experience.jsx` & `Education.jsx`: Replaced hardcoded negative offsets with responsive CSS centering (`left-0 -translate-x-1/2`) and added `shrink-0` to dates.
 - `Contact.jsx`: Added `focus-visible:ring-2 focus-visible:ring-accent/45` on form fields.
+- `Navbar.jsx`: Switched full desktop nav switch from `md:` to `lg:` (`1024px`) with `whitespace-nowrap` and resize drawer cleanup after `768px` tablet QA caught header crowding.
 - Synced `docs/` files.

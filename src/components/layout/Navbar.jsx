@@ -29,7 +29,7 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Close the mobile navigation drawer when the user presses Escape
+  // Close the mobile navigation drawer on Escape or when resizing to desktop width
   useEffect(() => {
     if (!isMenuOpen) return;
 
@@ -39,8 +39,18 @@ export default function Navbar() {
       }
     }
 
+    function handleResize() {
+      if (window.innerWidth >= 1024) {
+        setIsMenuOpen(false);
+      }
+    }
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [isMenuOpen]);
 
   function handleNavClick(href) {
@@ -50,14 +60,14 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand monogram + name */}
         <a
           href="#home"
           onClick={() => handleNavClick('#home')}
-          className="flex items-center gap-3 text-ink transition-colors hover:text-accent"
+          className="flex shrink-0 items-center gap-3 whitespace-nowrap text-ink transition-colors hover:text-accent"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent/40 bg-surface font-mono text-xs font-semibold tracking-wider text-accent">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/40 bg-surface font-mono text-xs font-semibold tracking-wider text-accent">
             {PROFILE.initials}
           </span>
           <span className="font-display text-sm font-semibold tracking-tight sm:text-base">
@@ -65,8 +75,8 @@ export default function Navbar() {
           </span>
         </a>
 
-        {/* Desktop navigation links */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
+        {/* Desktop navigation links (lg+ so 768px tablet stays spacious without wrapping) */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex xl:gap-6">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href;
             return (
@@ -75,7 +85,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => handleNavClick(link.href)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap text-sm font-medium transition-colors ${
                   isActive ? 'text-accent' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -85,12 +95,12 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Desktop Resume CTA + Mobile Menu Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Resume CTA + Mobile/Tablet Menu Toggle */}
+        <div className="flex shrink-0 items-center gap-3">
           <a
             href={PROFILE.resumeUrl}
             download={PROFILE.resumeFilename}
-            className="hidden items-center gap-2 rounded-lg border border-accent/50 bg-surface px-3.5 py-2 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-canvas sm:inline-flex"
+            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-accent/50 bg-surface px-3.5 py-2 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-canvas sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Download Resume</span>
@@ -102,7 +112,7 @@ export default function Navbar() {
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-ink transition-colors hover:border-accent/50 hover:text-accent md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-ink transition-colors hover:border-accent/50 hover:text-accent lg:hidden"
           >
             {isMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -113,12 +123,12 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
+      {/* Mobile & Tablet navigation drawer */}
       {isMenuOpen && (
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-line bg-surface px-4 py-4 md:hidden"
+          className="border-t border-line bg-surface px-4 py-4 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
